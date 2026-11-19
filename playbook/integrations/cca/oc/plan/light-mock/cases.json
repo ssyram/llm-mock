@@ -1,0 +1,576 @@
+[
+ {
+  "suite": "mock",
+  "operation": "mock.full_flow",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": null,
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "38f0babb4f65e20c35e0af0f",
+  "group_key": "e71a84d825e21b2f",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.full_flow",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "high-high",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": null,
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "f12c1f70474f0eeae81a87a8",
+  "group_key": "b8168f024e345e6e",
+  "trial_index": 1,
+  "graph_id": "v32-k17-high-high-s1",
+  "case_id": "mock:mock-0.high-high:v32-k17-high-high-s1:s1:t1",
+  "not_applicable_reason": "high-high density needs measured core/periphery out-degree from the real vLLM snapshot: calibration file with core_out, periphery_out, K, source_snapshot (CCA_BENCH_CALIBRATION)"
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "fsm_unexpected_reject",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "323ea4e7926cff544f68443a",
+  "group_key": "421fed542c1bd68b",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.fsm_unexpected_reject:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "duplicate_tool_result",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "7ef9c6a3b68e83844e8e1246",
+  "group_key": "188567fcbba35b68",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.duplicate_tool_result:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "resubmit_after_success",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "bd638c091b5a2672aec61f95",
+  "group_key": "ca69d3d51a1adb9f",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.resubmit_after_success:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "client_auto_retry",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "fb58b40587a7944e601297a1",
+  "group_key": "4ba5d101b0602bae",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.client_auto_retry:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "main_no_progress_loop",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "32af138dca044873cab0a822",
+  "group_key": "f5712d9bae41a1ee",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.main_no_progress_loop:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "worker_spawns_worker",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "9107a404a4185d426cbb28c6",
+  "group_key": "3a5c61d8ba39239e",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.worker_spawns_worker:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "compaction_reply_missing_count",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "df9bcc7652456d33c1b66532",
+  "group_key": "572ee1cfbf13bdaa",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.compaction_reply_missing_count:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.bounded_stop",
+  "phase": "analysis",
+  "graph": {
+   "V": 32,
+   "K": 17,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-0",
+   "para": 2,
+   "max_in_one_batch": 16,
+   "fault": "rate429_declared_load",
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 17
+   }
+  },
+  "budgets": {
+   "deadline_s": 1620,
+   "max_requests": 1840,
+   "max_worker_steps": 1840,
+   "max_new_nodes": 0,
+   "max_new_facts": 0,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "319baf9dbc0c1585712a4673",
+  "group_key": "a0fde79738356632",
+  "trial_index": 1,
+  "graph_id": "v32-k17-low-low-s1",
+  "case_id": "mock:mock-0.low-low.rate429_declared_load:v32-k17-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.full_flow",
+  "phase": "analysis",
+  "graph": {
+   "V": 256,
+   "K": 64,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-1",
+   "para": 4,
+   "max_in_one_batch": 16,
+   "fault": null,
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 64
+   }
+  },
+  "budgets": {
+   "deadline_s": 2180,
+   "max_requests": 2960,
+   "max_worker_steps": 2960,
+   "max_new_nodes": 0,
+   "max_new_facts": 20,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "a09d77d03718157df7079983",
+  "group_key": "7b29779fb0ed2e2d",
+  "trial_index": 1,
+  "graph_id": "v256-k64-low-low-s1",
+  "case_id": "mock:mock-1.low-low:v256-k64-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.full_flow",
+  "phase": "analysis",
+  "graph": {
+   "V": 256,
+   "K": 64,
+   "density": "high-high",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-1",
+   "para": 4,
+   "max_in_one_batch": 16,
+   "fault": null,
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 64
+   }
+  },
+  "budgets": {
+   "deadline_s": 2180,
+   "max_requests": 2960,
+   "max_worker_steps": 2960,
+   "max_new_nodes": 0,
+   "max_new_facts": 20,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 2147483648,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "ecc5006a3d5676bbc4b2bba9",
+  "group_key": "d9368fc48c4fd6d6",
+  "trial_index": 1,
+  "graph_id": "v256-k64-high-high-s1",
+  "case_id": "mock:mock-1.high-high:v256-k64-high-high-s1:s1:t1",
+  "not_applicable_reason": "high-high density needs measured core/periphery out-degree from the real vLLM snapshot: calibration file with core_out, periphery_out, K, source_snapshot (CCA_BENCH_CALIBRATION)"
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.full_flow",
+  "phase": "analysis",
+  "graph": {
+   "V": 4096,
+   "K": 1024,
+   "density": "low-low",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-2",
+   "para": 8,
+   "max_in_one_batch": 16,
+   "fault": null,
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 1024
+   }
+  },
+  "budgets": {
+   "deadline_s": 12580,
+   "max_requests": 23760,
+   "max_worker_steps": 23760,
+   "max_new_nodes": 40,
+   "max_new_facts": 655,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 8589934592,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "3af908c84499799aef6101f1",
+  "group_key": "c39335cf80662782",
+  "trial_index": 1,
+  "graph_id": "v4096-k1024-low-low-s1",
+  "case_id": "mock:mock-2.low-low:v4096-k1024-low-low-s1:s1:t1",
+  "not_applicable_reason": null
+ },
+ {
+  "suite": "mock",
+  "operation": "mock.full_flow",
+  "phase": "analysis",
+  "graph": {
+   "V": 4096,
+   "K": 1024,
+   "density": "high-high",
+   "seed": 1
+  },
+  "params": {
+   "level": "mock-2",
+   "para": 8,
+   "max_in_one_batch": 16,
+   "fault": null,
+   "worker_tail": "product",
+   "level_overrides": {
+    "core_k": 1024
+   }
+  },
+  "budgets": {
+   "deadline_s": 12580,
+   "max_requests": 23760,
+   "max_worker_steps": 23760,
+   "max_new_nodes": 40,
+   "max_new_facts": 655,
+   "memory_budget_bytes": 12884901888,
+   "artifact_budget_bytes": 8589934592,
+   "min_free_disk_bytes": 5368709120,
+   "sample_interval_ns": 2000000000
+  },
+  "seed": 1,
+  "profile": "light",
+  "product_commit": "6ca3748efccf4f4f9649ab1dff834c6a626285bd+dirty",
+  "case_key": "4ae319f7bd869a81dd87f69e",
+  "group_key": "1a256ed54e34e3b6",
+  "trial_index": 1,
+  "graph_id": "v4096-k1024-high-high-s1",
+  "case_id": "mock:mock-2.high-high:v4096-k1024-high-high-s1:s1:t1",
+  "not_applicable_reason": "high-high density needs measured core/periphery out-degree from the real vLLM snapshot: calibration file with core_out, periphery_out, K, source_snapshot (CCA_BENCH_CALIBRATION)"
+ }
+]

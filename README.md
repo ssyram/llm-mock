@@ -126,6 +126,7 @@ cargo test
 - Public sanitized excerpts in `tests/fixtures/corpus-discovery/` participate in both matrix directions and properties with provenance; they are fragments, not fabricated complete conversations. Property checks assert independent canonical consistency for each conversion; raw frame/projection changes remain observations, not assumed fixed points. See [property contracts](docs/design/mock-llm-server/property-tests.md).
 - Matrix output separates successful `matched` cases, strictly asserted `expected rejections`, and failures; an expected rejection is not a successful duality comparison. Codex `instructions` drops unpaired surrogates at the server boundary, using the canonical default prompt if cleaning empties it; valid emoji, U+FFFD, literal `\\ud800`, and other JSON fields are unaffected. See `api/family-variants.md`.
 - Corpus capture plugin `extensions/llm-corpus-capture.ts`: mount into a real session to capture unified-Message corpus (only corpus collection needs real model credentials; the mock itself never does)
+- [Strict CCA trace replay and live recording](docs/design/mock-llm-server/cca-replay.md): reuse the unified script protocol to record full real system/tools context through an explicitly selected installed Pi provider, assemble exact branch fixtures, and replay with real host Bash. Recording needs credentials; replay does not. Real CCA business coverage still requires a genuine CCA run and operation manifest.
 
 ## Layout
 

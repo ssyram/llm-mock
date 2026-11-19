@@ -1,0 +1,137 @@
+{
+ "source": "f5 原件离线复算（新文件；原 summary/raw 未动）",
+ "rows": 7,
+ "summary": {
+  "attempt_count": 7,
+  "wait_count": 7,
+  "wait_overlap_ns": [
+   1034569000,
+   -8300582000,
+   -22728355000,
+   -23175515000,
+   -33727019000,
+   -42154673000,
+   -8905091000,
+   -23332864000,
+   -23780024000,
+   -34331528000,
+   -42759182000,
+   -13454898000,
+   -13902058000,
+   -24453562000,
+   -32881216000,
+   1984901000,
+   -8385118000,
+   -16812772000,
+   -8566603000,
+   -16994257000,
+   -5514432000
+  ],
+  "probe_missing_count": 0,
+  "service_debug_missing_count": 0,
+  "finish_rpc_client_ns": [
+   135431875,
+   139514541,
+   130838584,
+   155674667,
+   150593792,
+   131516458,
+   123969458
+  ],
+  "finish_service_wall_ns": [
+   132432209,
+   138835458,
+   130057958,
+   153678292,
+   149812625,
+   130896874,
+   123241416
+  ],
+  "finish_cpu_s": [
+   0.11369399999999999,
+   0.121148,
+   0.11566499999999999,
+   0.11996199999999999,
+   0.122901,
+   0.124378,
+   0.10440399999999998
+  ],
+  "clock_domains": {
+   "probe_perf": "per-process monotonic (deltas only)",
+   "controller/wait/service_at": "unix wall ns (same machine)",
+   "residual_policy": "unclassified residuals stay null; never reported as IO"
+  }
+ },
+ "attempts": [
+  {
+   "label": null,
+   "phase": "analysis",
+   "task_id": "task-7604ef7ca58883f0ef51daf2",
+   "agent": null,
+   "wait_planned_ns": 2134825983,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  },
+  {
+   "label": null,
+   "phase": "analysis",
+   "task_id": "task-0b294c375653b8501cadebc1",
+   "agent": null,
+   "wait_planned_ns": 1024530152,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  },
+  {
+   "label": null,
+   "phase": "analysis",
+   "task_id": "task-2e4a872efd3d6eaab7f6f52c",
+   "agent": null,
+   "wait_planned_ns": 962850701,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  },
+  {
+   "label": null,
+   "phase": "eqclass",
+   "task_id": "task-2663d2d9ff24593fe262ff31",
+   "agent": null,
+   "wait_planned_ns": 2606926750,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  },
+  {
+   "label": null,
+   "phase": "eqclass",
+   "task_id": "task-fbb6949d4d1683c4c72adc4f",
+   "agent": null,
+   "wait_planned_ns": 1983751577,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  },
+  {
+   "label": null,
+   "phase": "eqclass",
+   "task_id": "task-a4c069c902dd5be003a061ac",
+   "agent": null,
+   "wait_planned_ns": 2912125815,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  },
+  {
+   "label": null,
+   "phase": "eqclass",
+   "task_id": "task-1eb690938d610575ce266ca8",
+   "agent": null,
+   "wait_planned_ns": 1957094989,
+   "wait_actual_mono_ns": null,
+   "probe_missing": false,
+   "service_debug_missing": false
+  }
+ ]
+}

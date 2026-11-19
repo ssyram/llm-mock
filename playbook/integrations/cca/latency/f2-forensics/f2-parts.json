@@ -1,0 +1,231 @@
+[
+ {
+  "id": "prt_1e31dd2b9001QU17Ka4tHtNhhL",
+  "ts": 1794811745428,
+  "type": "text",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": "BENCH-TAG role=main phase=analysis task=main kind=main\n调用 fsm_enter_fsm，使用以下配置进入 analysis，然后按当前 FSM 完成任务：\n{\"name\": \"bench-pilot-fullset-1-CCodeAnalyze-decoupled\", \"vars\": {\"para_default\": \"2\", \"max_in_one_batch\": \"4\", \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\", \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\", \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\", \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\", \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\", \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\"}}"
+ },
+ {
+  "id": "prt_1e31ddd50001jdpcS7MaAzOQv2",
+  "ts": 1794811747664,
+  "type": "step-start",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31ddd52001cLiRTCPEhbTA4o",
+  "ts": 1794811747666,
+  "type": "tool",
+  "tool": "fsm_enter_fsm",
+  "callID": "main.s1",
+  "input": {
+   "name": "bench-pilot-fullset-1-CCodeAnalyze-decoupled",
+   "vars": {
+    "para_default": "2",
+    "max_in_one_batch": "4",
+    "cca_framework_home": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1",
+    "cca_workspace": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w",
+    "cca_source_root": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src",
+    "cca_sql_path": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db",
+    "cca_analysis_batch_fsm": "bench-pilot-fullset-1-analyze-batch-decoupled",
+    "cca_eqclass_batch_fsm": "bench-pilot-fullset-1-eqclass-batch-decoupled"
+   }
+  },
+  "output": "{\n  \"available_transitions\": [\n    \"A_LOOP\",\n    \"FAILURE\"\n  ],\n  \"const_vars\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  },\n  \"description\": \"初始化给定范围并进入派发\",\n  \"fsm_description\": \"SQL权威的一次快速前向Analysis，prepare→loop→synth→done\",\n  \"fsm_name\": \"bench-pilot-fullset-1-CCodeAnalyze-decoupled\",\n  \"instructions\": \"你是本轮 Analysis 的 Main，负责准备受析范围、函数清单与初图，并形成供 worker 使用的程序意图、入口语义和公开输入域。源码只读。\\n\\n先调用 fsm_fsm_get_state({})，从返回的 const_vars 取 R=session_id、W=cca_workspace、S=cca_source_root。\\n先读 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/prepare-playbook.md，按其步骤完成：\\n1. 明确本轮范围与排除项；有定制范围或明确初始修正时，在 init 中一并生效，不用事后 update 绕过已拒绝的初始化。\\n2. 初始化函数清单与初图；已有本轮初始化记录则沿用。\\n3. 识别框架，对受析源码完成模型相关首扫，登记有依据的图事实；未闭合处如实记录，不等待所有未知解决。\\n4. 按手册六节要求写完整 `<W>/_cca_analysis/intent.md`。它是 worker 的推理输入，不作调度或完成依据。\\n\\n仅续跑已有 SQL/callgraph 且保留旧报告时，在准备完成、首次 reserve 前运行：\\npython3 \\\"$CCV_HOME/scripts/cca_migrate_reports.py\\\" --session <R> --agent main --workspace <W>\\n迁移只登记有效正式稿，普通循环不重复扫描。\\n\\n准备完成后，依次调用：\\nfsm_fsm_submit_self_check({\\\"target\\\":\\\"A_LOOP\\\",\\\"checks\\\":[]})\\nfsm_fsm_try_transition({\\\"target\\\":\\\"A_LOOP\\\"})\\n\\n基础设施异常按 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/incident-playbook.md 处理。\",\n  \"invariants\": [],\n  \"liveness_properties\": [],\n  \"stack_depth\": 2,\n  \"state_id\": \"A_PREPARE\",\n  \"state_status\": {\n    \"kind\": \"active\"\n  },\n  \"tool_permissions\": \"whitelist (a tool must match at least one to be allowed):\\n  - name: ^(Read|read|LS|Glob|Grep|glob|grep|ToolSearch|LSP|lsp)$\\n  - name: ^(?:mcp__fsm__|fsm_)?(?:fsm_.*|enter_fsm|exit_fsm)$\\n  - name: ^(Bash|bash)$\\n    where command: ^(?:python3 \\\"?\\\\S*cca_state\\\\.py\\\"? init --session \\\\S+ --agent main --workspace \\\\S+ --source-root \\\\S+(?: --scope-file \\\\S+)?(?: --input \\\\S+)? --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? update --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? recover --session \\\\S+ --agent main --workspace \\\\S+ --task-id \\\\S+ --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? reserve --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --operation \\\\S+(?: --para [1-9][0-9]*)?(?: --max-in-one-batch [1-9][0-9]*)?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? complete --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --deliverable functions|python3 \\\"?\\\\S*cca_refresh_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+(?: --marked .+)?|python3 \\\"?\\\\S*cca_migrate_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? to-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --reason (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+) --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? global-modify --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? cancel-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --operation \\\\S+|(?:echo|printf) .*)$\\n  - name: ^(Agent|agent|agent_send|agent_list|agent_stop|todowrite)$\\n  - name: ^(Write|Edit|MultiEdit)$\\n    where file_path: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n  - name: ^(write|edit)$\\n    where filePath: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n\\nblacklist (any match denies — overrides whitelist):\\n  - name: ^(?:mcp__fsm__|fsm_)?fsm_dispatch_subagent$\\n\",\n  \"vars_committed\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  },\n  \"vars_pending\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  }\n}",
+  "text": null
+ },
+ {
+  "id": "prt_1e31ddd9d001bzBLqWiXRuLF59",
+  "ts": 1794811747741,
+  "type": "step-finish",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31dde73001a4L350lJzGm4QJ",
+  "ts": 1794811747955,
+  "type": "step-start",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31dde750016u2qQHBwwutxwr",
+  "ts": 1794811747957,
+  "type": "tool",
+  "tool": "fsm_fsm_get_state",
+  "callID": "main.s2",
+  "input": {},
+  "output": "{\n  \"available_transitions\": [\n    \"A_LOOP\",\n    \"FAILURE\"\n  ],\n  \"const_vars\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  },\n  \"description\": \"初始化给定范围并进入派发\",\n  \"fsm_description\": \"SQL权威的一次快速前向Analysis，prepare→loop→synth→done\",\n  \"fsm_name\": \"bench-pilot-fullset-1-CCodeAnalyze-decoupled\",\n  \"instructions\": \"你是本轮 Analysis 的 Main，负责准备受析范围、函数清单与初图，并形成供 worker 使用的程序意图、入口语义和公开输入域。源码只读。\\n\\n先调用 fsm_fsm_get_state({})，从返回的 const_vars 取 R=session_id、W=cca_workspace、S=cca_source_root。\\n先读 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/prepare-playbook.md，按其步骤完成：\\n1. 明确本轮范围与排除项；有定制范围或明确初始修正时，在 init 中一并生效，不用事后 update 绕过已拒绝的初始化。\\n2. 初始化函数清单与初图；已有本轮初始化记录则沿用。\\n3. 识别框架，对受析源码完成模型相关首扫，登记有依据的图事实；未闭合处如实记录，不等待所有未知解决。\\n4. 按手册六节要求写完整 `<W>/_cca_analysis/intent.md`。它是 worker 的推理输入，不作调度或完成依据。\\n\\n仅续跑已有 SQL/callgraph 且保留旧报告时，在准备完成、首次 reserve 前运行：\\npython3 \\\"$CCV_HOME/scripts/cca_migrate_reports.py\\\" --session <R> --agent main --workspace <W>\\n迁移只登记有效正式稿，普通循环不重复扫描。\\n\\n准备完成后，依次调用：\\nfsm_fsm_submit_self_check({\\\"target\\\":\\\"A_LOOP\\\",\\\"checks\\\":[]})\\nfsm_fsm_try_transition({\\\"target\\\":\\\"A_LOOP\\\"})\\n\\n基础设施异常按 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/incident-playbook.md 处理。\",\n  \"invariants\": [],\n  \"liveness_properties\": [],\n  \"stack_depth\": 2,\n  \"state_id\": \"A_PREPARE\",\n  \"state_status\": {\n    \"kind\": \"active\"\n  },\n  \"tool_permissions\": \"whitelist (a tool must match at least one to be allowed):\\n  - name: ^(Read|read|LS|Glob|Grep|glob|grep|ToolSearch|LSP|lsp)$\\n  - name: ^(?:mcp__fsm__|fsm_)?(?:fsm_.*|enter_fsm|exit_fsm)$\\n  - name: ^(Bash|bash)$\\n    where command: ^(?:python3 \\\"?\\\\S*cca_state\\\\.py\\\"? init --session \\\\S+ --agent main --workspace \\\\S+ --source-root \\\\S+(?: --scope-file \\\\S+)?(?: --input \\\\S+)? --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? update --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? recover --session \\\\S+ --agent main --workspace \\\\S+ --task-id \\\\S+ --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? reserve --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --operation \\\\S+(?: --para [1-9][0-9]*)?(?: --max-in-one-batch [1-9][0-9]*)?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? complete --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --deliverable functions|python3 \\\"?\\\\S*cca_refresh_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+(?: --marked .+)?|python3 \\\"?\\\\S*cca_migrate_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? to-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --reason (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+) --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? global-modify --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? cancel-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --operation \\\\S+|(?:echo|printf) .*)$\\n  - name: ^(Agent|agent|agent_send|agent_list|agent_stop|todowrite)$\\n  - name: ^(Write|Edit|MultiEdit)$\\n    where file_path: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n  - name: ^(write|edit)$\\n    where filePath: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n\\nblacklist (any match denies — overrides whitelist):\\n  - name: ^(?:mcp__fsm__|fsm_)?fsm_dispatch_subagent$\\n\",\n  \"vars_committed\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  },\n  \"vars_pending\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  }\n}",
+  "text": null
+ },
+ {
+  "id": "prt_1e31ddeb6001iIUC3cJgbo5wjI",
+  "ts": 1794811748022,
+  "type": "step-finish",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31ddfd400164i4nkKrSE6NRZ",
+  "ts": 1794811748308,
+  "type": "step-start",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31ddfd6001VKBAhua1Y1M7mg",
+  "ts": 1794811748310,
+  "type": "tool",
+  "tool": "bash",
+  "callID": "main.s3",
+  "input": {
+   "command": "python3 \"$CCV_HOME/scripts/cca_state.py\" init --session ses_e1ce22e1cffe8ua8HuXX7DTD2M --agent main --workspace /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w --source-root /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src --operation bench-init"
+  },
+  "output": "{\"component\": \"cca_state\", \"event\": \"command\", \"pid\": 86037, \"at\": 1794811748.529864, \"command\": \"init\", \"operation\": \"bench-init\", \"workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\"}\n{\"component\": \"cca_client\", \"event\": \"rpc_begin\", \"pid\": 86037, \"at\": 1794811748.530477, \"request_id\": \"f35560bcc8a0485fbcea9f450cf522ba\", \"method\": \"command\", \"command\": \"init\", \"operation\": \"bench-init\", \"workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\"}\n{\"component\": \"cca_ingest\", \"event\": \"skip\", \"pid\": 86037, \"at\": 1794811748.57508, \"item_kind\": \"shared_inputs\", \"item_id\": null, \"reason\": \"shared inputs unchanged\"}\n{\"config\": {\"workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\", \"source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\", \"session\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\", \"sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\", \"framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\", \"para\": 2, \"max_batch_size\": 4, \"batch_fsms\": {\"analysis\": \"bench-pilot-fullset-1-analyze-batch-decoupled\", \"eqclass\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\"}}, \"nodes\": [{\"file\": \"p0/g0.c\", \"name\": \"t0\", \"line\": 1, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L1::t0\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-d7407acdb68eb87efa52.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"t1\", \"line\": 3, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L3::t1\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-52ec52639ac2f30b5c04.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"t2\", \"line\": 5, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L5::t2\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-02ad344ec5beb1a437ef.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"t3\", \"line\": 7, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L7::t3\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-b67847c71dfd92c63772.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"t4\", \"line\": 9, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L9::t4\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-32a5b460992b51f340f2.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"t5\", \"line\": 11, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L11::t5\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-ff1c8c7c4a6430b5296a.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"t6\", \"line\": 13, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L13::t6\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-dc485119362c0634a729.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"r0_0\", \"line\": 15, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L15::r0_0\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-e230c074a9125172fa9f.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"r0_1\", \"line\": 18, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L18::r0_1\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-6895807893d159ea8029.md\"}, {\"file\": \"p0/g0.c\", \"name\": \"r0_2\", \"line\": 21, \"kind\": \"function\", \"lang\": \"c\", \"id\": \"p0/g0.c:L21::r0_2\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"analysis_file\": \"fn-dbd93b4dfd399039285a.md\"}], \"raw_edges\": [{\"edge_id\": \"raw:1d5daeeaa91171118ab45488\", \"caller\": \"p0/g0.c:L15::r0_0\", \"callee\": \"p0/g0.c:L18::r0_1\", \"callsite\": \"p0/g0.c:L16:candidate-occurrence-20\", \"evidence\": [{\"file\": \"p0/g0.c\", \"line\": 16}], \"reason\": \"Parser reported call name r0_1; same-language name matching proposes p0/g0.c:L18::r0_1 at a candidate occurrence/definition anchor, not resolved callsite or dispatch evidence.\", \"mapping\": {\"arguments\": null, \"state\": null, \"return\": null, \"error\": null}, \"source_versions\": {\"p0/g0.c\": \"b378436752f19369168816fa751d8ec25fa5579fc0e873208ee1770550da3cb1\"}}, {\"edge_id\": \"raw:881162c6a3a4257e2f74cd27\", \"caller\": \"p0/g0.c:L18::r0_1\", \"callee\": \"p0/g0.c:L21::r0_2\", \"callsite\": \"p0/g0.c:L19:candidate-occurrence-20\", \"evidence\": [{\"file\": \"p0/g0.c\", \"line\": 19}], \"reason\": \"Parser reported call name r0_2; same-language name matching proposes p0/g0.c:L21::r0_2 at a candidate occurrence/definition anchor, not resolved callsite or dispatch evidence.\", \"mapping\": {\"arguments\": null, \"state\": null, \"return\": null, \"error\": null}, \"source_versions\": {\"p0/g0.c\": \"b378436752f19369168816fa751d8ec25fa5579fc0e873208ee1770550da3cb1\"}}, {\"edge_id\": \"raw:258a2742efa852458485a9d3\", \"caller\": \"p0/g0.c:L21::r0_2\", \"callee\": \"p0/g0.c:L15::r0_0\", \"callsite\": \"p0/g0.c:L22:candidate-occurrence-20\", \"evidence\": [{\"file\": \"p0/g0.c\", \"line\": 22}], \"reason\": \"Parser reported call name r0_0; same-language name matching proposes p0/g0.c:L15::r0_0 at a candidate occurrence/definition anchor, not resolved callsite or dispatch evidence.\", \"mapping\": {\"arguments\": null, \"state\": null, \"return\": null, \"error\": null}, \"source_versions\": {\"p0/g0.c\": \"b378436752f19369168816fa751d8ec25fa5579fc0e873208ee1770550da3cb1\"}}], \"source_scope\": {\"scan_roots\": [\".\"], \"exclusions\": [], \"source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\"}, \"func_list\": [{\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L1::t0\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t0\", \"file\": \"p0/g0.c\", \"line\": 1, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L3::t1\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t1\", \"file\": \"p0/g0.c\", \"line\": 3, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L5::t2\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t2\", \"file\": \"p0/g0.c\", \"line\": 5, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L7::t3\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t3\", \"file\": \"p0/g0.c\", \"line\": 7, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L9::t4\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t4\", \"file\": \"p0/g0.c\", \"line\": 9, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L11::t5\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t5\", \"file\": \"p0/g0.c\", \"line\": 11, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L13::t6\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"t6\", \"file\": \"p0/g0.c\", \"line\": 13, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L15::r0_0\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"r0_0\", \"file\": \"p0/g0.c\", \"line\": 15, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L18::r0_1\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"r0_1\", \"file\": \"p0/g0.c\", \"line\": 18, \"lang\": \"c\", \"kind\": \"function\"}, {\"origin\": \"init-scan\", \"id\": \"p0/g0.c:L21::r0_2\", \"classification\": \"active\", \"reason\": \"Definition discovered in the selected source scope.\", \"name\": \"r0_2\", \"file\": \"p0/g0.c\", \"line\": 21, \"lang\": \"c\", \"kind\": \"function\"}], \"entries\": null, \"warnings\": [\"gen_funclist: 警告: 节点 union：clang C/C++ 10 + tree-sitter 补漏 0 + 非C/C++ 0（calls 已合并补边）\"], \"stats\": [{\"scan_root\": \".\", \"files\": 1, \"parsed\": 1, \"skipped\": 0}], \"actions\": [\"Enter A_LOOP and reserve Analysis batches.\"], \"revision\": 1, \"operation\": \"bench-init\", \"replayed\": false, \"service\": {\"status\": \"bound\", \"authority\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\"}}\n",
+  "text": null
+ },
+ {
+  "id": "prt_1e31de1e2001s1JbmxvofWQexe",
+  "ts": 1794811748834,
+  "type": "step-finish",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de236001U1BxVeG4JniFLf",
+  "ts": 1794811748918,
+  "type": "patch",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de2e5001VcGBpFiVNO3Xae",
+  "ts": 1794811749094,
+  "type": "step-start",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de2e7001gwbmF7UI3oCmx6",
+  "ts": 1794811749095,
+  "type": "tool",
+  "tool": "fsm_fsm_submit_self_check",
+  "callID": "main.s4",
+  "input": {
+   "target": "A_LOOP",
+   "checks": []
+  },
+  "output": "{\n  \"status\": \"ready\"\n}",
+  "text": null
+ },
+ {
+  "id": "prt_1e31de343001Pp9AyzD1zN5U87",
+  "ts": 1794811749187,
+  "type": "step-finish",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de42a001dJNnAFPAnjejMq",
+  "ts": 1794811749418,
+  "type": "step-start",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de42b001L6UI23NJWbMMUj",
+  "ts": 1794811749419,
+  "type": "tool",
+  "tool": "fsm_fsm_try_transition",
+  "callID": "main.s5",
+  "input": {
+   "target": "A_LOOP"
+  },
+  "output": "{\n  \"current_state\": \"A_LOOP\",\n  \"state\": {\n    \"available_transitions\": [\n      \"A_SYNTH\",\n      \"FAILURE\"\n    ],\n    \"description\": \"派发本轮函数并收集摘要\",\n    \"fsm_name\": \"bench-pilot-fullset-1-CCodeAnalyze-decoupled\",\n    \"instructions\": \"你负责本轮 Analysis 的高效派发与进度推进，不代写或审查单函数稿件。\\n\\n先调用 fsm_fsm_get_state({})，从返回的 const_vars 取 R=session_id、W=cca_workspace。先读 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/loop-handbook.md，参数调整、自动分批和执行状态处理按该手册。\\n\\n若直接续接本 LOOP，且保留的旧报告尚未迁移，首次 reserve 前先运行：\\npython3 \\\"$CCV_HOME/scripts/cca_migrate_reports.py\\\" --session <R> --agent main --workspace <W>\\n新 run 或已迁移者不重复运行。\\n\\n正常循环：\\n1. 调用：\\n   python3 \\\"$CCV_HOME/scripts/cca_state.py\\\" reserve --session <R> --agent main --workspace <W> --phase:analysis --operation <新ID>\\n   禁止手动调用 fsm_dispatch_subagent（派发只由 reserve 的自动登记管理）。\\n2. 对返回的 batches，直接并行调用 agent(description,prompt,subagent_type=\\\"general\\\",cwd=batch.cwd)。\\n   启动 prompt 固定为：「先 fsm_fsm_get_state({})，然后根据 FSM 要求完成任务；如无 FSM，马上返回并报错。」\\n3. 收到正常真实回程后再次 reserve 补位。完成度和目标状态以脚本当前回执与正式接受记录为准，不以 worker 自述为准；findings 摄入产生的新目标照常继续派发。\\n\\n缺少 accepted 报告、仍有正常占用或暂时没有可派批次，都不等于基础设施失败。按最新 reserve/complete 回执继续派发或等待回程，不沿用旧占用结论。\\n\\n调用：\\npython3 \\\"$CCV_HOME/scripts/cca_state.py\\\" complete --session <R> --agent main --workspace <W> --phase:analysis --deliverable functions\\n通过后，保留其 summary.problem_artifacts 供综合使用，依次调用：\\nfsm_fsm_submit_self_check({\\\"target\\\":\\\"A_SYNTH\\\",\\\"checks\\\":[]})\\nfsm_fsm_try_transition({\\\"target\\\":\\\"A_SYNTH\\\"})\\n\\n启动、回程及执行故障按 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/incident-playbook.md 处理；不自行清除占用或重复启动同目标 writer。\",\n    \"stack_depth\": 2,\n    \"state_id\": \"A_LOOP\",\n    \"state_status\": {\n      \"kind\": \"active\"\n    },\n    \"tool_permissions\": \"whitelist (a tool must match at least one to be allowed):\\n  - name: ^(Read|read|LS|Glob|Grep|glob|grep|ToolSearch|LSP|lsp)$\\n  - name: ^(?:mcp__fsm__|fsm_)?(?:fsm_.*|enter_fsm|exit_fsm)$\\n  - name: ^(Bash|bash)$\\n    where command: ^(?:python3 \\\"?\\\\S*cca_state\\\\.py\\\"? init --session \\\\S+ --agent main --workspace \\\\S+ --source-root \\\\S+(?: --scope-file \\\\S+)?(?: --input \\\\S+)? --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? update --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? recover --session \\\\S+ --agent main --workspace \\\\S+ --task-id \\\\S+ --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? reserve --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --operation \\\\S+(?: --para [1-9][0-9]*)?(?: --max-in-one-batch [1-9][0-9]*)?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? complete --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --deliverable functions|python3 \\\"?\\\\S*cca_refresh_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+(?: --marked .+)?|python3 \\\"?\\\\S*cca_migrate_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? to-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --reason (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+) --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? global-modify --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? cancel-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --operation \\\\S+|(?:echo|printf) .*)$\\n  - name: ^(Agent|agent|agent_send|agent_list|agent_stop|todowrite)$\\n  - name: ^(Write|Edit|MultiEdit)$\\n    where file_path: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n  - name: ^(write|edit)$\\n    where filePath: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n\\nblacklist (any match denies — overrides whitelist):\\n  - name: ^(?:mcp__fsm__|fsm_)?fsm_dispatch_subagent$\\n\"\n  },\n  \"status\": \"accept\"\n}",
+  "text": null
+ },
+ {
+  "id": "prt_1e31de54b001kdSYumH3ckNiqf",
+  "ts": 1794811749707,
+  "type": "step-finish",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de588001ZNDPEp637m466L",
+  "ts": 1794811749768,
+  "type": "patch",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de621001u8l4Bs7mvjNBmX",
+  "ts": 1794811749922,
+  "type": "step-start",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ },
+ {
+  "id": "prt_1e31de623001YEwV77QxPrcgoi",
+  "ts": 1794811749923,
+  "type": "tool",
+  "tool": "fsm_fsm_get_state",
+  "callID": "main.s6",
+  "input": {},
+  "output": "{\n  \"available_transitions\": [\n    \"A_SYNTH\",\n    \"FAILURE\"\n  ],\n  \"const_vars\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  },\n  \"description\": \"派发本轮函数并收集摘要\",\n  \"fsm_description\": \"SQL权威的一次快速前向Analysis，prepare→loop→synth→done\",\n  \"fsm_name\": \"bench-pilot-fullset-1-CCodeAnalyze-decoupled\",\n  \"instructions\": \"你负责本轮 Analysis 的高效派发与进度推进，不代写或审查单函数稿件。\\n\\n先调用 fsm_fsm_get_state({})，从返回的 const_vars 取 R=session_id、W=cca_workspace。先读 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/loop-handbook.md，参数调整、自动分批和执行状态处理按该手册。\\n\\n若直接续接本 LOOP，且保留的旧报告尚未迁移，首次 reserve 前先运行：\\npython3 \\\"$CCV_HOME/scripts/cca_migrate_reports.py\\\" --session <R> --agent main --workspace <W>\\n新 run 或已迁移者不重复运行。\\n\\n正常循环：\\n1. 调用：\\n   python3 \\\"$CCV_HOME/scripts/cca_state.py\\\" reserve --session <R> --agent main --workspace <W> --phase:analysis --operation <新ID>\\n   禁止手动调用 fsm_dispatch_subagent（派发只由 reserve 的自动登记管理）。\\n2. 对返回的 batches，直接并行调用 agent(description,prompt,subagent_type=\\\"general\\\",cwd=batch.cwd)。\\n   启动 prompt 固定为：「先 fsm_fsm_get_state({})，然后根据 FSM 要求完成任务；如无 FSM，马上返回并报错。」\\n3. 收到正常真实回程后再次 reserve 补位。完成度和目标状态以脚本当前回执与正式接受记录为准，不以 worker 自述为准；findings 摄入产生的新目标照常继续派发。\\n\\n缺少 accepted 报告、仍有正常占用或暂时没有可派批次，都不等于基础设施失败。按最新 reserve/complete 回执继续派发或等待回程，不沿用旧占用结论。\\n\\n调用：\\npython3 \\\"$CCV_HOME/scripts/cca_state.py\\\" complete --session <R> --agent main --workspace <W> --phase:analysis --deliverable functions\\n通过后，保留其 summary.problem_artifacts 供综合使用，依次调用：\\nfsm_fsm_submit_self_check({\\\"target\\\":\\\"A_SYNTH\\\",\\\"checks\\\":[]})\\nfsm_fsm_try_transition({\\\"target\\\":\\\"A_SYNTH\\\"})\\n\\n启动、回程及执行故障按 /Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1/skills/cca-v2/../cca/incident-playbook.md 处理；不自行清除占用或重复启动同目标 writer。\",\n  \"invariants\": [],\n  \"liveness_properties\": [],\n  \"stack_depth\": 2,\n  \"state_id\": \"A_LOOP\",\n  \"state_status\": {\n    \"kind\": \"active\"\n  },\n  \"tool_permissions\": \"whitelist (a tool must match at least one to be allowed):\\n  - name: ^(Read|read|LS|Glob|Grep|glob|grep|ToolSearch|LSP|lsp)$\\n  - name: ^(?:mcp__fsm__|fsm_)?(?:fsm_.*|enter_fsm|exit_fsm)$\\n  - name: ^(Bash|bash)$\\n    where command: ^(?:python3 \\\"?\\\\S*cca_state\\\\.py\\\"? init --session \\\\S+ --agent main --workspace \\\\S+ --source-root \\\\S+(?: --scope-file \\\\S+)?(?: --input \\\\S+)? --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? update --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? recover --session \\\\S+ --agent main --workspace \\\\S+ --task-id \\\\S+ --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? reserve --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --operation \\\\S+(?: --para [1-9][0-9]*)?(?: --max-in-one-batch [1-9][0-9]*)?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? complete --session \\\\S+ --agent main --workspace \\\\S+ --phase:analysis --deliverable functions|python3 \\\"?\\\\S*cca_refresh_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+(?: --marked .+)?|python3 \\\"?\\\\S*cca_migrate_reports\\\\.py\\\"? --session \\\\S+ --agent main --workspace \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? to-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --reason (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+) --operation \\\\S+|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? global-modify --session \\\\S+ --agent main --workspace \\\\S+ --input \\\\S+ --operation \\\\S+(?: --I-CONFIRM-TO-REPLACE-THE-WHOLE-ENTRIES-DUE-TO (?:\\\"[^\\\"\\\\n]+\\\"|\\\\x27[^\\\\x27\\\\n]+\\\\x27|\\\\S+))?|python3 \\\"?\\\\S*cca_state\\\\.py\\\"? cancel-global-modify --session \\\\S+ --agent main --workspace \\\\S+ --operation \\\\S+|(?:echo|printf) .*)$\\n  - name: ^(Agent|agent|agent_send|agent_list|agent_stop|todowrite)$\\n  - name: ^(Write|Edit|MultiEdit)$\\n    where file_path: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n  - name: ^(write|edit)$\\n    where filePath: (.*/)?_cca_analysis/(intent\\\\.md|goal\\\\.md|self-check\\\\.md|open-questions\\\\.md|prepare/.*|incidents/.*|local-playbook\\\\.md|tasks/[^/]+/draft/.*)\\n\\nblacklist (any match denies — overrides whitelist):\\n  - name: ^(?:mcp__fsm__|fsm_)?fsm_dispatch_subagent$\\n\",\n  \"vars_committed\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  },\n  \"vars_pending\": {\n    \"agent_cli\": \"opencode\",\n    \"agent_id\": \"main\",\n    \"cca_analysis_batch_fsm\": \"bench-pilot-fullset-1-analyze-batch-decoupled\",\n    \"cca_eqclass_batch_fsm\": \"bench-pilot-fullset-1-eqclass-batch-decoupled\",\n    \"cca_framework_home\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/.cca-framework/bench-pilot-fullset-1\",\n    \"cca_source_root\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/src\",\n    \"cca_sql_path\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w/_cca_analysis/callgraph.db\",\n    \"cca_workspace\": \"/Users/ssyram/workspace/work-fv/c-code-verify/.local/analysis-decouple/.pi/r/f2/run/l/w\",\n    \"max_in_one_batch\": \"4\",\n    \"para_default\": \"2\",\n    \"session_id\": \"ses_e1ce22e1cffe8ua8HuXX7DTD2M\"\n  }\n}",
+  "text": null
+ },
+ {
+  "id": "prt_1e31de666001xTbTrBk7qWVrtn",
+  "ts": 1794811749990,
+  "type": "step-finish",
+  "tool": null,
+  "callID": null,
+  "input": null,
+  "output": null,
+  "text": null
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "suite": "mock",
+ "operation": "mock.full_flow",
+ "phase": "analysis",
+ "graph": {
+  "V": 32,
+  "K": 17,
+  "density": "low-low",
+  "seed": 1
+ },
+ "params": {
+  "level": "mock-0",
+  "para": 2,
+  "max_in_one_batch": 16,
+  "fault": null,
+  "worker_tail": "product",
+  "level_overrides": {
+   "max_in_one_batch": 2
+  }
+ },
+ "budgets": {
+  "deadline_s": 1620,
+  "max_requests": 1840,
+  "max_worker_steps": 1840,
+  "max_new_nodes": 0,
+  "max_new_facts": 0,
+  "memory_budget_bytes": 12884901888,
+  "artifact_budget_bytes": 2147483648,
+  "min_free_disk_bytes": 5368709120,
+  "sample_interval_ns": 2000000000
+ },
+ "seed": 1,
+ "profile": "light",
+ "product_commit": "",
+ "case_key": "f93a59c8fb9877cb517348df",
+ "group_key": "4fb5b63d3971ee12",
+ "trial_index": 1,
+ "graph_id": "v32-k17-low-low-s1",
+ "case_id": "mock:mock-0.low-low:v32-k17-low-low-s1:s1:t1.batch2",
+ "not_applicable_reason": null
+}

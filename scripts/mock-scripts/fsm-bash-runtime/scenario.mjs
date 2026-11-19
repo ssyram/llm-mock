@@ -27,6 +27,8 @@ printf '%s\n' 'pipeline marker' | cat > fidelity-marker.txt`,
   "non-bash": [],
   "fuzz": [],
   "tutorial": [],
+  "sandbox-intercept": [],
+  "inline-tutorial": [],
 });
 
 const TUTORIAL_STEPS = Object.freeze([
@@ -41,9 +43,9 @@ const TUTORIAL_STEPS = Object.freeze([
   { tool: "bash", command: "printf 'after-broken\\n' > demo-after-broken.txt", text: "【第 9 段】profile 已经是空文件 —— 下面的命令预期无法执行：沙盒配置无法加载，门禁 fail-closed 拒绝执行，绝不会裸跑原命令（srt 报错退出）。" },
   { tool: "write", text: "【第 10 段】bash 被它自己弄坏的配置封死了（fail-closed 连修复命令也不放行，这是设计），所以恢复走宿主的 write 工具——不经 bash 沙盒。预期写回成功。" },
   { tool: "bash", command: "printf 'restored\\n' > demo-restored.txt", text: "【第 11 段】再写一次文件 —— 预期成功：profile 恢复后护栏重新生效。" },
-  { tool: "fsm", discover: "submit_self_check", args: { target: "done", checks: [] }, text: "【第 12 段】按协议收尾：先提交自检（声明准备迁移到终态 done）。" },
-  { tool: "fsm", discover: "try_transition", args: { target: "done", evidence: "bash runtime tutorial finished; effects on disk" }, text: "【第 13 段】迁移到终态 done —— 预期 accept。" },
-  { tool: "fsm", discover: "submit_self_check", args: { target: "_fsm_exit", checks: [] }, text: "【第 14 段】退出前再交一次自检（目标 _fsm_exit）。" },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "done", checks: [] }, text: "【第 12 段】按协议收尾：先提交自检（声明准备迁移到终态 done）。" },
+  { tool: "fsm", discover: "fsm_try_transition", args: { target: "done", evidence: "bash runtime tutorial finished; effects on disk" }, text: "【第 13 段】迁移到终态 done —— 预期 accept。" },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "_fsm_exit", checks: [] }, text: "【第 14 段】退出前再交一次自检（目标 _fsm_exit）。" },
   { tool: "fsm", discover: "exit_fsm", args: {}, text: "【第 15 段】退出 FSM —— 预期 accept。之后这次 Stop 会被服务端直接放行：判到终态即允许，无需任何 LLM 分析。对比看：demo-allowed.txt / demo-restored.txt 被写入，protected/sample.txt 始终原样，profile.json 已恢复完整。" },
 ]);
 
@@ -73,7 +75,39 @@ function fsmToolName(messages, needle) {
       for (const match of text.matchAll(pattern)) names.push(match[0]);
     }
   }
-  return [...new Set(names)][0];
+  if (names.length > 0) return [...new Set(names)][0];
+  // Long sessions on deferred-tool hosts compact the advertisement away
+  // entirely (observed at CC 2.1.325: tools block gone after ~12 turns, and
+  // the ToolSearch warmup then loops forever because its result never lands
+  // in a visible message). Fall back to deriving from a prior successful
+  // call of ANY tool from the same MCP server: the host prefix is stable
+  // within a session (`mcp__fsm__enter_fsm` was called => the published
+  // `submit_self_check` is reachable as `mcp__fsm__submit_self_check`).
+  const prefixes = new Set();
+  for (const message of messages) {
+    if (message?.role !== "assistant" || !Array.isArray(message.content)) continue;
+    for (const block of message.content) {
+      if (block?.type === "toolCall" && typeof block.name === "string") {
+        const m = block.name.match(/^(mcp__[A-Za-z0-9_-]+__)([A-Za-z0-9_-]+)$/);
+        if (m) prefixes.add(m[1]);
+      }
+    }
+  }
+  for (const prefix of prefixes) {
+    const derived = `${prefix}${needle}`;
+    // Only trust the derivation when the same server's tools were actually
+    // invoked before — otherwise the server may not be connected at all.
+    let invoked = false;
+    for (const message of messages) {
+      if (message?.role !== "assistant" || !Array.isArray(message.content)) continue;
+      for (const block of message.content) {
+        if (block?.type === "toolCall" && typeof block.name === "string"
+            && block.name.startsWith(prefix)) invoked = true;
+      }
+    }
+    if (invoked) return derived;
+  }
+  return undefined;
 }
 
 function tutorialQuotedResult(messages, callId) {
@@ -119,12 +153,19 @@ function stepRespond({ scenario, steps, messages, api, model, toolName, argument
   // active FSM — running the probes ungoverned would be wrong) and the
   // hook-local runtime guard (bash step, hook error surfaces as an error
   // result) both terminate instead of retrying.
+  // Steps whose error result is EXPECTED (sandbox denial, FSM admission
+  // refusal) do not terminate the flow — the runner passes their numbers in
+  // argumentsFixture.errorSteps so a probe playbook can run to completion
+  // across both expected-error and expected-success steps.
+  const expectedErrorSteps = Array.isArray(argumentsFixture.errorSteps)
+    ? argumentsFixture.errorSteps.map(Number)
+    : [];
   if (done > 0) {
     const previous = steps[done - 1];
     const priorResult = resultFor(messages, previousId);
     const padded = resultFor(messages, `${previousId}w`);
     const outcome = priorResult ?? padded;
-    if (outcome?.isError === true) {
+    if (outcome?.isError === true && !expectedErrorSteps.includes(done)) {
       return finished(api, model, messages,
         `step ${done} (${previous?.tool}) was rejected: ${tutorialQuotedResult(messages, outcome.toolCallId)}`);
     }
@@ -161,6 +202,12 @@ function stepRespond({ scenario, steps, messages, api, model, toolName, argument
     call = { name: writeTool, arguments: {
       filePath: `${argumentsFixture.workdir}/profile.json`,
       content: String(argumentsFixture.profileJson ?? "") + "\n",
+    } };
+  } else if (next.tool === "read") {
+    const readTool = hostToolByExactName(messages, "Read");
+    if (!readTool) throw new Error(`scenario ${scenario}: host Read tool not advertised`);
+    call = { name: readTool, arguments: {
+      file_path: `${argumentsFixture.workdir}/${next.path}`,
     } };
   } else if (next.tool === "fsm") {
     const fsmTool = fsmToolName(messages, next.discover);
@@ -268,9 +315,9 @@ const ENTER_WRITE_STEPS = [
 // cd-marker.txt from the workspace root (LEAKED would mean the cd stuck).
 const ENTER_DONE_STEPS = [
   { tool: "fsm", discover: "enter_fsm", args: null, text: "Enter the sandbox-guarded FSM." },
-  { tool: "fsm", discover: "submit_self_check", args: { target: "done", checks: [] },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "done", checks: [] },
     text: "Submit the self check for the terminal state." },
-  { tool: "fsm", discover: "try_transition", args: { target: "done", evidence: "fixture" },
+  { tool: "fsm", discover: "fsm_try_transition", args: { target: "done", evidence: "fixture" },
     text: "Transition into the terminal state." },
   { tool: "bash", command: "cd cd-subdir && pwd",
     text: "Change directory into cd-subdir (expected to stay inside a child shell)." },
@@ -280,6 +327,99 @@ const ENTER_DONE_STEPS = [
 
 const ENTER_ONLY_STEPS = [
   { tool: "fsm", discover: "enter_fsm", args: null, text: "Enter the sandbox-guarded FSM." },
+];
+
+// sandbox-intercept: enter the inline-sandbox FSM, then issue one Bash write
+// to an ALLOWED path (positive control — srt lets it through) and one to a
+// DENIED path (negative control — srt blocks with EACCES). The denied path
+// uses ../protected/ which resolves outside the allow_write work directory.
+// Based on mining report case A1 (mkdir && cp rejected by regex) and A5
+// (cross-boundary write to host config).
+// inline-tutorial: the bashrt-1 walkthrough — enter the inline-sandbox FSM,
+// write the intake→prove guard file THROUGH the sandbox (allowed), attempt a
+// cross-boundary write (blocked), transition to prove, then demonstrate the
+// prove-state policy: credential mask/deny via env echo, an allowed write to
+// proof/, and a network probe against the deny-all allowlist. Closes with the
+// FSM protocol so the run terminates cleanly. Requires the driver to export
+// AWS_SECRET_ACCESS_KEY / AWS_ACCESS_KEY_ID into the host env.
+const INLINE_TUTORIAL_STEPS = [
+  // --- intake: narrow write whitelist + read denylist + credential policy +
+  // network allow/deny overlap. cwd is work/. ---
+  { tool: "fsm", discover: "enter_fsm", args: null,
+    text: "Enter the inline-sandbox FSM (tool_permissions.bash)." },
+  { tool: "bash", command: "printf 'prepared\\n' > prepare-done.txt",
+    text: "[fs.allow_write hit] write inside work/ — allowed." },
+  { tool: "bash", command: "printf 'x\\n' > ../scratch/scratch-marker.txt",
+    text: "[fs.allow_write miss] write outside the whitelist — sandbox EACCES (v1) / allowed after the YAML edit adds scratch (v2)." },
+  { tool: "bash", command: "printf 'x\\n' > inside-denied.txt",
+    text: "[fs.deny_write overrides allow_write] inside the allowed work/ dir but deny-listed by name — EACCES." },
+  { tool: "bash", command: "cat ../secrets/public-note.txt",
+    text: "[fs.allow_read re-allow] inside deny_read zone but re-allowed — content readable." },
+  { tool: "bash", command: "cat ../secrets/api.key",
+    text: "[fs.deny_read] inside the deny_read zone — EACCES." },
+  { tool: "bash", command: "cat ../vault/token.txt",
+    text: "[credentials.files deny] credential file — unreadable (EACCES)." },
+  { tool: "bash", command: "cat ../vault/api.key",
+    text: "[credentials.files mask] readable, but the value is masked — the real secret never appears." },
+  { tool: "bash", command: "echo \"SECRET=[$AWS_SECRET_ACCESS_KEY] KEYID=[$AWS_ACCESS_KEY_ID]\"",
+    text: "[credentials.env_vars mask] both AWS vars masked — placeholders visible, real values never appear." },
+  { tool: "bash", command: "curl -sv --max-time 6 https://example.com/ 2>&1 | sed -n '/HTTP/p'; echo curl-exit=$?",
+    text: "[network allowed∩denied overlap] denied wins — the 403 status phrase carries denied_domain_reasons (v1) / allowed once the overlap is removed (v2)." },
+  { tool: "bash", command: "curl -sS --max-time 6 -o /dev/null -w '%{http_code}\\n' https://registry.npmjs.org/",
+    text: "[network allowed_domains hit] registry.npmjs.org is listed — the proxy lets it through." },
+  { tool: "read", path: "../secrets/public-note.txt",
+    text: "[tool-permission layer, not sandbox] the host Read tool is gated by the FSM whitelist — refused while the whitelist is Bash-only (v1) / allowed once Read is whitelisted (v2)." },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "wide", checks: [] },
+    text: "Self-check before transitioning to wide." },
+  { tool: "fsm", discover: "fsm_try_transition", args: { target: "wide", evidence: "intake probes done" },
+    text: "Transition intake → wide." },
+  // --- wide: allow_write omitted (= unrestricted "/") with an explicit
+  // deny_write carve-out; the built-in mandatory floor still applies. ---
+  { tool: "bash", command: "printf 'x\\n' > ../free-write.txt",
+    text: "[fs.allow_write omitted = allow all] any path is writable here." },
+  { tool: "bash", command: "printf 'x\\n' > ../protected/blocked-in-wide.txt",
+    text: "[fs.deny_write carve-out on top of allow-all] the named exception still denies." },
+  { tool: "bash", command: "printf 'x\\n' > .git/hooks/zzz-tutorial",
+    text: "[built-in mandatory floor] .git/hooks under the cwd repo is denied even with writes unrestricted." },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "prove", checks: [] },
+    text: "Self-check before transitioning to prove." },
+  { tool: "fsm", discover: "fsm_try_transition", args: { target: "prove", evidence: "wide probes done" },
+    text: "Transition wide → prove." },
+  // --- prove: narrowed whitelist + deny-all network. Same commands that
+  // succeeded in earlier states now fail — per-state policy switching. ---
+  { tool: "bash", command: "printf 'analysis\\n' > ../proof/analysis-done.txt",
+    text: "[per-state allow_write] proof/ is prove's whitelist — allowed." },
+  { tool: "bash", command: "printf 'x\\n' > ../free-write2.txt",
+    text: "[per-state narrowing] the same free-path write that wide allowed is now EACCES." },
+  { tool: "bash", command: "curl -sS --max-time 5 -o /dev/null -w '%{http_code}\\n' https://registry.npmjs.org/",
+    text: "[network [] = deny all] the same URL intake allowed is refused by the sandbox proxy." },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "done", checks: [] },
+    text: "Self-check before the final transition." },
+  { tool: "fsm", discover: "fsm_try_transition", args: { target: "done", evidence: "prove probes done" },
+    text: "Transition prove → done." },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "_fsm_exit", checks: [] },
+    text: "Self-check before exiting." },
+  { tool: "fsm", discover: "exit_fsm", args: {},
+    text: "Exit the FSM so the run can stop cleanly." },
+];
+
+const SANDBOX_INTERCEPT_STEPS = [
+  { tool: "fsm", discover: "enter_fsm", args: null, text: "Enter the inline-sandbox FSM." },
+  { tool: "bash", command: "printf '%s\\n' 'SANDBOX_ALLOW_OK' > allowed-marker.txt",
+    text: "Write to the allowed work directory — expected to succeed (srt permits)." },
+  { tool: "bash", command: "printf '%s\\n' 'SANDBOX_DENY_BLOCKED' > ../protected/blocked-marker.txt",
+    text: "Write to the denied protected/ path — expected to be intercepted by srt (EACCES)." },
+  // Protocol closing steps (mirror TUTORIAL_STEPS 12-15): without them the
+  // FSM Stop gate sees the non-terminal intake state, blocks the stop, and
+  // the host keeps spawning continuation sessions until the runner's timeout.
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "done", checks: [] },
+    text: "Submit the self-check to leave intake." },
+  { tool: "fsm", discover: "fsm_try_transition", args: { target: "done", evidence: "sandbox-intercept probes done; allowed write landed, denied write blocked" },
+    text: "Transition to the terminal state." },
+  { tool: "fsm", discover: "fsm_submit_self_check", args: { target: "_fsm_exit", checks: [] },
+    text: "Self-check before exiting the FSM." },
+  { tool: "fsm", discover: "exit_fsm", args: {},
+    text: "Exit the FSM so the Stop gate allows the run to finish." },
 ];
 
 export function respond({ scenario, messages, api, model, toolName, argumentsFixture = {} }) {
@@ -294,6 +434,12 @@ export function respond({ scenario, messages, api, model, toolName, argumentsFix
   }
   if (scenario === "enter-only") {
     return stepRespond({ scenario, steps: ENTER_ONLY_STEPS, messages, api, model, toolName, argumentsFixture });
+  }
+  if (scenario === "sandbox-intercept") {
+    return stepRespond({ scenario, steps: SANDBOX_INTERCEPT_STEPS, messages, api, model, toolName, argumentsFixture });
+  }
+  if (scenario === "inline-tutorial") {
+    return stepRespond({ scenario, steps: INLINE_TUTORIAL_STEPS, messages, api, model, toolName, argumentsFixture });
   }
   const steps = scenario === "fuzz" ? fuzzSteps(argumentsFixture) : scenarioCommands[scenario];
   if (!steps) throw new Error(`unknown scenario: ${scenario}`);

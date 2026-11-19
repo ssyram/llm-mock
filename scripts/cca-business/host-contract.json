@@ -1,0 +1,18 @@
+{
+  "format": "cca-business-host/1",
+  "provenance": "derived HTTP dependency contract; real MCP observations are separately hash-indexed",
+  "routes": [
+    {"transport":"fsm","method":"GET","path":"/var/committed","query":["session_id","agent_id","key"],"response":["key","value"],"anchor":"fsm_fsm_get_var_committed: exact key/value object; explicit runtime bindings"},
+    {"transport":"fsm","method":"POST","path":"/identity/acquire","body":["session_id","agent_id","tool_name"],"response":["status"],"anchor":"derived from H fsm_transport, not real HTTP capture"},
+    {"transport":"fsm","method":"POST","path":"/dispatch-subagent","body":["fsm","vars"],"response":["status"],"anchor":"derived FIFO: persisted task const_vars checked exactly"},
+    {"transport":"fsm","method":"POST","path":"/dispatch/cancel","body":["reservation"],"response":["removed"],"anchor":"derived FIFO cancellation; idempotent known-task only"},
+    {"transport":"fsm","method":"GET","path":"/dispatch/status","query":["session_id"],"response":["count"],"anchor":"derived from H fsm_transport; count equals actual queue length"},
+    {"transport":"fsm","method":"GET","path":"/session/{session}/actors","query":[],"response":["actors"],"anchor":"derived committed actors projection"},
+    {"transport":"oc","method":"GET","path":"/session/status","query":[],"response":"registered actor status map","anchor":"derived HTTP OC status, not native agent_list text wrapper"},
+    {"transport":"oc","method":"GET","path":"/session/{actor}","query":[],"response":["id","parentID"],"anchor":"real native agent direct-child relationship; HTTP wrapper derived"},
+    {"transport":"oc","method":"POST","path":"/session/{actor}/abort","body":[],"response":true,"anchor":"real native agent_stop observed; HTTP abort and quiet transitions derived"}
+  ],
+  "dynamicBindings": ["root session fixed test-root", "private workspace/source/SQL/framework paths", "task IDs from persisted SQL", "launch IDs from persisted SQL", "actor IDs from explicit FIFO consume", "operation IDs checked by real SUT"],
+  "neverIgnored": ["counts", "reason", "status", "versions", "task const_vars", "full frozen inputs", "source hash", "publication hash"],
+  "rejections": ["unknown path/method/query/body field", "unknown session/actor/task/FSM", "missing/consumed identity permit", "dispatch const_vars differ from SQL", "duplicate delivery", "real-anchor mismatch"]
+}

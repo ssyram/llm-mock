@@ -1,0 +1,327 @@
+{
+ "plan_version": "oc-mock-playbook/fuzz-plan v3 2026-11-13",
+ "domain": {
+  "mode": "old-replay",
+  "sut_source": ".local/cca-scc-pbt-20261113/.pi/research/cca-scc-pbt-20261113/campaign-96/current-sut（只读）",
+  "sut_private_copy": "/tmp/oc-mock-pb-sut/current-sut（copy 校验=文件数+manifest sha256，非逐字节）",
+  "source_manifest_sha256": "67762fc559aecb99791fef13099f341da1c1767f6ebb9ae5d70b58afce206993",
+  "root_version_present": false
+ },
+ "capability_boundary": {
+  "seed_replay": "同 seed + 同请求序列 → ScenarioMachine 决策确定性可复现（mock-ledger.jsonl 决策序列可比对）",
+  "scheduling_replay": "不支持：真 OC 并发/时序/传输不可精确重放；失败重放绑定=冻结版本(manifest sha)+完整 case 参数+实际 events 轨迹(spans/ledger)重跑比对，不把 case 子串或 seed 等同并发精确重放",
+  "seed_domain": "当前可执行集全部 s1（light case_id 内嵌）；heavy 模板 seed 1..5 属规格域，本轮不开"
+ },
+ "budgets": {
+  "enforcement": "pre-start-check-only",
+  "note": "整场总预算仅在每 case 启动前检查；单 case 由产品生命周期内部 deadline 硬截止（watch() 冻结+仅停本 lane owned 进程，无进程组误杀）。最坏情形：最后一个通过启动前检查的 case 可完整跑完其自身 deadline，即最坏超一个 case 预算。不宣称整场总 wall 硬上限。",
+  "per_case_deadline_s": {
+   "mock-0": 1620,
+   "mock-1": 2180
+  },
+  "startup_allowance_s": 60,
+  "worst_case_total_s": 15680,
+  "worst_case_formula": "8*1620(mock-0族) + 2180(mock-1) + 9*60(启动/准备余量)",
+  "total_wall_s": 5400
+ },
+ "cases": [
+  {
+   "id": "positive-mock0",
+   "case_substr": "mock-0.low-low:v32",
+   "kind": "positive",
+   "fault": null,
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "completed",
+    "exit_code": 0,
+    "witness": [
+     "terminal-receipt.json",
+     "mock-ledger.jsonl 逐请求",
+     "final_state.accepted 32/32 两相",
+     "两终门 timeline"
+    ]
+   },
+   "state": "done-green",
+   "prior_evidence": "attempts/g1-old-sut-green/",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ],
+   "skip_when": {
+    "mode": "old-replay",
+    "source_manifest_sha256": "67762fc559aecb99791fef13099f341da1c1767f6ebb9ae5d70b58afce206993"
+   },
+   "note": "done-green 仅绑定旧合同域（manifest sha 见 skip_when）；new-qual/新 hash 一律重跑，不沿用跳过"
+  },
+  {
+   "id": "fault-fsm-unexpected-reject",
+   "case_substr": "mock-0.low-low.fsm_unexpected_reject:v32",
+   "kind": "fault",
+   "fault": "fsm_unexpected_reject",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "injection.fired 单次",
+     "bounded stop: quiet_confirmed+growth stopped+0 post-stop requests",
+     "首错入 ledger"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "fault-duplicate-tool-result",
+   "case_substr": "mock-0.low-low.duplicate_tool_result:v32",
+   "kind": "fault",
+   "fault": "duplicate_tool_result",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "identical_replay_acknowledged=true",
+     "bounded stop 同上"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "fault-resubmit-after-success",
+   "case_substr": "mock-0.low-low.resubmit_after_success:v32",
+   "kind": "fault",
+   "fault": "resubmit_after_success",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "fired on finished session",
+     "bounded stop"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "fault-client-auto-retry",
+   "case_substr": "mock-0.low-low.client_auto_retry:v32",
+   "kind": "fault",
+   "fault": "client_auto_retry",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "retryable 协议错误一次",
+     "bounded stop；无无限撞门"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "fault-main-no-progress-loop",
+   "case_substr": "mock-0.low-low.main_no_progress_loop:v32",
+   "kind": "fault",
+   "fault": "main_no_progress_loop",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "reserve 重发被拒即冻结",
+     "transcript 有界"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "fault-worker-spawns-worker",
+   "case_substr": "mock-0.low-low.worker_spawns_worker:v32",
+   "kind": "fault",
+   "fault": "worker_spawns_worker",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "spawn 步被协议拒绝",
+     "bounded stop"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "fault-compaction-reply-missing-count",
+   "case_substr": "mock-0.low-low.compaction_reply_missing_count:v32",
+   "kind": "fault",
+   "fault": "compaction_reply_missing_count",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "expected_rejection",
+    "exit_code": 0,
+    "witness": [
+     "count 锚缺失被检出",
+     "bounded stop"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "declared-load-rate429",
+   "case_substr": "mock-0.low-low.rate429_declared_load:v32",
+   "kind": "declared_load",
+   "fault": "rate429_declared_load",
+   "seed": 1,
+   "graph": {
+    "V": 32,
+    "K": 17,
+    "delta": "none"
+   },
+   "concurrency": {
+    "para": 2,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "completed",
+    "exit_code": 0,
+    "witness": [
+     "rate429 计数>0 且正常闭合（声明负载非异常）"
+    ]
+   },
+   "state": "planned",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  },
+  {
+   "id": "contrast-mock1-increment",
+   "case_substr": "mock-1.low-low:v256",
+   "kind": "increment_contrast",
+   "fault": null,
+   "seed": 1,
+   "graph": {
+    "V": 256,
+    "K": 64,
+    "delta": "p=0.10,new_edge=1"
+   },
+   "concurrency": {
+    "para": 4,
+    "batch": 16
+   },
+   "expectation": {
+    "status": "completed",
+    "exit_code": 0,
+    "witness": [
+     "增量分账(采样/申请/应用/拒绝/重复)",
+     "对照=同图无增量 g1 类运行"
+    ]
+   },
+   "state": "planned-next（预算与 mock-1 budgets 一致；与无增量对照同波出数）",
+   "domains": [
+    "old-replay",
+    "new-qual"
+   ]
+  }
+ ]
+}

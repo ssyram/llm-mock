@@ -1,0 +1,1 @@
+已完成独立测试交付并更新权威报告：`test-delivery.533e8818.md`。通用 compile API 为 37/37，通过真实 IR、重命名等价和零副作用检查；独立 oracle 为 19/19。真实 target 为 30/31，唯一产品红是显式 compaction marker 经 `judge` 后错误落入 `ordinary`；未修改产品或绕过该期望，真实 Pi 未运行。

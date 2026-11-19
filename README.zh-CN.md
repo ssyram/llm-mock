@@ -127,6 +127,7 @@ cargo test
 - `tests/fixtures/corpus-discovery/` 的公开脱敏片段携带来源进入双方向矩阵和property，不伪造完整会话。Property逐次对照独立canonical；原始帧／投影变化仍记录为观察，不假定有损转换天然不动，见[性质合同](docs/design/mock-llm-server/property-tests.md)。
 - 矩阵分别统计成功 `matched`、严格断言的 `expected rejections` 和失败；预期拒绝不计为成功对偶。Codex `instructions` 的孤立 surrogate 在服务端按 canonical 删除，净化为空时用默认系统提示；合法 emoji、U+FFFD、字面 `\\ud800` 和其他 JSON 字段不受此净化影响，详见 `api/family-variants.md`。
 - 语料捕获插件 `extensions/llm-corpus-capture.ts`：挂到真实会话即存统一 Message 语料（采语料才需要真模型凭据；mock 本身永远不需要）
+- [严格 CCA 轨迹重放与实时录制](docs/design/mock-llm-server/cca-replay.md)：复用统一脚本协议，经显式选择的本机Pi provider采集真实完整system/tools上下文，按精确分支组装fixture，再用真实宿主Bash重放。录制需要合法凭据，重放不需要；真实CCA业务覆盖仍须真实CCA run和操作映射，不能由设施自测代替。
 
 ## 目录
 

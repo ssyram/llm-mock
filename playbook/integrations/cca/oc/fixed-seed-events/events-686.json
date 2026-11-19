@@ -1,0 +1,60 @@
+{
+  "manifest_version": "oc-mock-playbook/fixed-seed-events v1 (6864c64a)",
+  "sut": {
+    "primary": "/tmp/oc-mock-sut-new/current-sut（本线 g2 纯 archive SUT，git archive 6864c64a，.version=2026.11.13-1，manifest sha 234367d1…）",
+    "owner_reference_tree": ".local/cca-contract-107-stable-6864c64a（逐blob 1066复核+4NEW；仅接口/fixture证据复用，不复制）",
+    "env_discipline": "绝对 /opt/homebrew/bin/python3.11；TMPDIR=/tmp；PYTHONDONTWRITEBYTECODE=1；私有 FSM_DATA_DIR（socket<SUN_LEN，深路径放/tmp）；CCV_HOME=<SUT>；重负载按 performance.lock 排队"
+  },
+  "id_policy": {
+    "rule": "函数/任务/操作 ID 一律运行时从新 init 响应 nodes[] 按 source anchor（file:line + 角色序）动态映射：S=前3、A=中2、B=后2；禁止套用旧 a76 字面 f0..f6",
+    "artifact_self_contained": "最终运行产物自包含（回执/断言不带 trace 标签）；来源文档仅溯源"
+  },
+  "legal_channels": {
+    "add_edges_or_nodes": "cca_state.py update（改性质加点加边）",
+    "retract_facts_or_nodes": "to-global-modify → global-modify(retractions/remove_nodes)",
+    "accept_or_kill": "cca_gate.py batch（FSM_SESSION_ID/FSM_AGENT_ID/CCV_HOME + python3.11 <SUT>/scripts/cca_gate.py batch --workspace W --task-id tid）",
+    "recovery": "cca_state.py recover --task-id",
+    "forbidden": ["prune-wait", "prune-edges", "prune-cancel"]
+  },
+  "gate_entry_shape": "FSM_SESSION_ID=<sid> FSM_AGENT_ID=<agent> CCV_HOME=<SUT> python3.11 <SUT>/scripts/cca_gate.py batch --workspace <W> --task-id <tid>",
+  "result_ref_contract": {
+    "limit_bytes": 24576,
+    "source_fact": "scripts/cca_runtime/response_output.py LIMIT=24576（686 源）",
+    "envelope": ["command", "revision", "replayed", "result_ref.path", "result_ref.sha256", "result_ref.bytes", "summary"],
+    "consumer_obligation": "实际 Read result_ref.path 并按 sha256 验字节；本 lane 不代测不复活旧 prune 语义"
+  },
+  "events": [
+    {
+      "id": "EV1-S3-INFLIGHT-MERGE7-KILL",
+      "precondition": "待686：稳定SUT上新 init ≥7函数全新workspace；角色映射见 id_policy",
+      "op_sequence": ["reserve --phase analysis（S3 先在途）", "update 加 A→S 边", "update 加 B→S 边（live-SCC 合为7）", "真实 gate 接受 S 草稿", "三个成员 gate 各只标自己目标", "最终 gate 仅 kill 原 S 且恰一次"],
+      "expected": ["Analysis 剩 A2/B2 且不含 S", "S 恰 kill 一次", "A/B 未被接受直至两次合法 followup reserve（均不含 S）", "EqClass 只含已析 S3（phase-local）"],
+      "replay_binding": "故障/重放=同 argv 同 operation-id 重发（语义见 EV2）；被拒保留原回执纠正，不手动清 writer",
+      "provenance_old_contract": ".local/cca-scc-pbt-20261113/.../freeze-corners-95/attempt-3/fixed-S-inflight.jsonl + resident-live-views.jsonl（head a76e5963，仅溯源不热改）；判定细节 freeze-corners-95/details-freeze-corners-95.md B节"
+    },
+    {
+      "id": "EV2-OP-REPLAY-RECOVER",
+      "precondition": "待686：任一写命令（如 update）成功后",
+      "op_sequence": ["同 operation-id + 逐字节同输入重发", "换输入同 id 重发（负向）", "worker 掉线后 recover --task-id <tid>"],
+      "expected": ["replayed=true 且状态/revision 不变（零副作用）", "digest 不符即拒绝", "recover 后任务状态一致、无重复接受"],
+      "replay_binding": "本事件即重放语义定义处；EV1/EV3 复用",
+      "provenance_old_contract": "campaign-96/waves-v1 波次 artifacts（数学对照保留）；in-repo 断言 test_cca_v2_global_modify.py（686绿19.9s）/test_cca_v2_restart_order.py"
+    },
+    {
+      "id": "EV3-RESULTREF-PAGED-READ",
+      "precondition": "待686：init 函数数使 nodes+raw_edges 编码 >24KB（如 ≥80 函数）的 workspace",
+      "op_sequence": ["任取 get-next/export 大回执", "消费端实际 Read result_ref.path", "按 sha256 验字节"],
+      "expected": ["stdout 只有 envelope（字段见 result_ref_contract.envelope）", "bytes>24576", "sha256 与实读一致；坏引用硬错"],
+      "replay_binding": "同 EV2",
+      "provenance_old_contract": "unit98/e2e99 results 对 result_ref 解引用消费形状（旧源 bdeb9cb4，仅形状参考）"
+    }
+  ],
+  "seed_variants_no_extra_oc": [
+    {"id": "V1-order-A-first", "desc": "95-B 原样 7 点（S3/A2/B2），边序 A→S 先、B→S 后"},
+    {"id": "V2-order-B-first", "desc": "同拓扑边序颠倒（B→S 先）：合并顺序无关、kill 仍恰一次"},
+    {"id": "V3-replay-before-kill", "desc": "final kill 前对 kill 所在写命令做一次同 op-id replay（零副作用后再 kill）"}
+  ],
+  "kernel_math_reference": "bridge-128/512 等 kernel-only 数学对照沿用 95-A 波次旧 artifacts，不穿 OC、不重跑",
+  "mock_side_prior": ["新 setup（自持回执，非跨workspace样例）", "错版负测三入口 exit2（migrate 已实证）", "V32 私有真实 OC 单正例（g2 已绿）"],
+  "boundary": "整 light/大图/故障随机波仍按 performance.lock/窗口协调；最小 case 超轻量放行范围即时上报"
+}
