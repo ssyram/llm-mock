@@ -1,0 +1,11 @@
+# 运行产物不入源码归档；源码与剧本文档才入库
+results/
+fuzz/results/
+fuzz/complex-n1/results/
+candidate-validation/results/
+replay/results/
+replay-current/results/
+__pycache__/
+*.pyc
+*.log
+captures/

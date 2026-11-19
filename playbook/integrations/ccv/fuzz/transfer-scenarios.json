@@ -1,0 +1,125 @@
+{
+  "source_commit": "c7f8feab9dab020cf447b257f820a349a7e60ce1",
+  "layer": "local supplementary production regression; not native OC coverage",
+  "units": [
+    {
+      "id": "T1-execution-recovery",
+      "goal": "Private native FSM dispatch and completion; recovery must cancel, abort, confirm quiet, then release.",
+      "risk": "Failed abort/status must not release a live writer. FSM terminal is not host quiet.",
+      "angles": "Full execution; unconsumed cancellation; busy/terminal/quiet/error host matrix.",
+      "expected": "All assertions pass; engine unavailable is a skip, never coverage.",
+      "files": [
+        "test_analysis_execution_e2e.py",
+        "test_analysis_execution_recover.py"
+      ]
+    },
+    {
+      "id": "T2-scheduling-identity",
+      "goal": "Grouping, readiness, identity, cap, mutex and project boundaries retain their contract.",
+      "risk": "Cross-project targets or opposite-direction/overlapping work silently merge.",
+      "angles": "Caller closure; SP/WP order; cap/exemptions/rounds; mixed roots and worker IDs.",
+      "expected": "Valid grouping accepts, forbidden grouping rejects without false completion.",
+      "files": [
+        "test_analysis_auto_grouping.py",
+        "test_analysis_caller_callee_closure.py",
+        "test_analysis_dispatch_policy.py",
+        "test_analysis_project_boundaries.py",
+        "test_analysis_task_mutex_and_ids.py",
+        "test_analysis_workspace_root.py",
+        "test_analysis_wp_merge_cap.py",
+        "test_analysis_wp_merge_exemptions.py",
+        "test_analysis_wp_merge_limit.py",
+        "test_analysis_wp_merge_rounds.py"
+      ]
+    },
+    {
+      "id": "T3-graph-receipt-revision",
+      "goal": "Real subprocess/Git graph, SCC, receipt completion and superseded writer behavior.",
+      "risk": "Failed archive masquerades as completed SCC; stale writer damages new draft/index.",
+      "angles": "Live edge merge, dead/complete matrices, prior/new receipts, direct submission consistency. Real clightgen typed facts; committed final reads; unchanged-object preservation and changed-body reentry reset.",
+      "expected": "Contract assertions pass; invalid submissions preserve graph/head/receipts as specified.",
+      "files": [
+        "test_analysis_scc_cli.py",
+        "test_analysis_scc_cli_forks.py",
+        "test_analysis_scc_complete.py",
+        "test_analysis_scc_completed_receipts.py",
+        "test_analysis_scc_dead.py",
+        "test_analysis_scc_superseded.py",
+        "test_analysis_submit_direct.py",
+        "test_analysis_submitted_consistency.py",
+        "test_analysis_scc_typed_probe.py",
+        "test_analysis_publish_final_read.py",
+        "test_analysis_reentry_preserve.py"
+      ]
+    },
+    {
+      "id": "T4-callkind-boundaries",
+      "goal": "External owner routing and immutable framework contract boundaries stay distinct.",
+      "risk": "Fixed external gains mutable publication or function requests route to wrong FSM.",
+      "angles": "Ordinary external, fixed external, same-named defined provider and baseline revision. Real external callsite projection and output obligations.",
+      "expected": "Current contract accepts/rejects each branch exactly; fixed requests reject before commit.",
+      "files": [
+        "test_analysis_external_owner_routing.py",
+        "test_analysis_fixed_contracts.py",
+        "test_analysis_external_call_sites.py"
+      ]
+    },
+    {
+      "id": "T5-infrastructure",
+      "goal": "Keep necessary expensive permission/engine/resident contracts outside official quick tests.",
+      "risk": "Tool normalization, failed dispatch rollback, resident restart or permission scope regresses.",
+      "angles": "Patch permission matrix, proof spawn behavior, concurrent resident CLI/restart/disconnect.",
+      "expected": "Assert actual outcomes; known Darwin budget failures remain failures, never omitted.",
+      "files": [
+        "test_apply_patch_permissions.py",
+        "test_proof_spawn_engine_behavior.py",
+        "test_callgraph_resident_cli.py"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "test_analysis_execution_e2e.py": "28a5f98c7473b1c0166ac6b5d66379c6170bcb58a0b9f858212329b0227dfcab",
+    "test_analysis_execution_recover.py": "4d8d7b76d953781bc088dbb98998d6af6e212122c54d165d1fde33f7807b96e8",
+    "test_analysis_auto_grouping.py": "7887c1f1320afb6fd64c89e2beac29e8a63b21f53c2431573920fceb6b808dd3",
+    "test_analysis_caller_callee_closure.py": "1fd293b4ae116142bfb89d16ea9db3abdacb4155c9f99ce619ac29126c196cda",
+    "test_analysis_dispatch_policy.py": "d4f14e9c4d7534505c296da4c3a07031adee6a45837051657902e92ccdbb8929",
+    "test_analysis_project_boundaries.py": "ddd355a69d2d58d23090f793ecc149919dd0f50e71e0e22c311ed6459acb49d4",
+    "test_analysis_task_mutex_and_ids.py": "10a9ae21ab9b6c8db2436591a42090f8c936365fa2558edd81aa626197f6af40",
+    "test_analysis_workspace_root.py": "40afc9c44f3a6c793a4f3b555a1f8e47a7fad69c5a9f250016f31d18a99127cf",
+    "test_analysis_wp_merge_cap.py": "23d193cc0f9f6adb3f2c657b3f5373767ae77c8b6b498cc3de79f77c6688d037",
+    "test_analysis_wp_merge_exemptions.py": "cf06d6a7c703ee31ab11ab6ba13aa7772c58cf8c47ec04d14e40ef4ec7aa9339",
+    "test_analysis_wp_merge_limit.py": "6a10e2981fcc0583a9cfb8ec4ea1c296f2d8b086f938eb9a03bda1af8673768d",
+    "test_analysis_wp_merge_rounds.py": "17b96d21caa2fbc1ee7c3a610066052e29b56fa90d9628ee3e74fa62d5e4e8c7",
+    "test_analysis_scc_cli.py": "1495cf0de03349e0ef660b635efbddbb6a423f09ee011561c214dc92e7fbef2c",
+    "test_analysis_scc_cli_forks.py": "4c64fcf34092c73e64d2f4a15e4df4f147683a4e6eeb9439d0f6da7751ae881e",
+    "test_analysis_scc_complete.py": "0f97024f84a8365b66c2364f41df6bff773966c9d62187ae2ae3147ab9f3f00b",
+    "test_analysis_scc_completed_receipts.py": "6751c7ed689881d59ad94d6841dff7572a81542df18a71582cfe7f5f17a070aa",
+    "test_analysis_scc_dead.py": "26f525c504b5a78800ff02419a94387b0b4cdce05f445b97a75d09bfd6aa6d3d",
+    "test_analysis_scc_superseded.py": "1dc036f2362930e9efa1186f3019cf358e48158e9ae4e56be2745bfec30e4331",
+    "test_analysis_submit_direct.py": "cfea4d3a8a4c0dfc291f39e34c777660ed374d8ed3a42d08093c934c2ad9a9e0",
+    "test_analysis_submitted_consistency.py": "b6d438a038aef3391462a194dd5e69941d651589056228402e074c9c043aef10",
+    "test_analysis_scc_typed_probe.py": "99ee3af7b6be4fcbde4ac876f67fcadc9e57b40d74a1dc1079e975a27deed3e2",
+    "test_analysis_publish_final_read.py": "342797019f5204c408d54f9e756a7a0ad9bc7e82e5cd6150ef66abb9ce1d11ec",
+    "test_analysis_reentry_preserve.py": "c857a7b60856bc80ab2bcb775e7af38c6d6592d2b0fb04a5ae93efbd710cba7e",
+    "test_analysis_external_owner_routing.py": "eb11635435a1a04ff0a930dbead988ce4ac2e8febac407abf0a0e2141c228eb5",
+    "test_analysis_fixed_contracts.py": "e5d653a687303d84ec6c64c42ae3961f23257a9eeffce9b38a3202aa45be983c",
+    "test_analysis_external_call_sites.py": "590338d2dc05e50a7a440c06c021a9aeaf3125a763c946a62b6ce5c7dad0354e",
+    "test_apply_patch_permissions.py": "0c006fe6b1a26b1ffdcd485b6e6034ad94b2aee3169d5e0a9d534e61e62a9b06",
+    "test_proof_spawn_engine_behavior.py": "f8a776a35433e24e5f3ed0d6a4f785c605373c63c2dbd3d6ce50bedad18364e5",
+    "test_callgraph_resident_cli.py": "fdfc2b8f4e7ef57964dfdc59fa943d7ce26e5984ab2654e17b30ba7566a87a32"
+  },
+  "adaptations": {
+    "test_analysis_publish_final_read.py": {
+      "reason": "Approved cold typed-helper budget only; semantic assertions unchanged",
+      "source_sha256": "342797019f5204c408d54f9e756a7a0ad9bc7e82e5cd6150ef66abb9ce1d11ec",
+      "executed_sha256": "dcb8ac1ecb8e7494185b02e2c875507e92ac4e706da57fffc7280df2ba00cdc6",
+      "change": "one known subprocess timeout=60 -> timeout=180"
+    },
+    "test_analysis_project_boundaries.py": {
+      "reason": "Stale material fixture premise since production 1e1d8cdb4: project store journal=delete for Git handoff, standalone service keeps default WAL. Only the WAL-reader test's fixture is rebuilt as an independent real standalone WAL store via production GraphService (writer alive, un-checkpointed, new logical state after init); all original semantics kept: non-empty current WAL, readonly reads current WAL state, readonly writes rejected, project snapshot unchanged",
+      "source_sha256": "ddd355a69d2d58d23090f793ecc149919dd0f50e71e0e22c311ed6459acb49d4",
+      "executed_sha256": "d0b233c60165ad2c122e0fb89e7524370c0eee0c39b1920c405645b5bf90d4f5",
+      "change": "replace only test_readonly_store_rejects_writes_and_reads_current_wal method block (removed_sha256 8af12f1bb9c7e2bc3f51851efa777d3c1265a4540f3a2b2c3d050539145ee797, replacement_sha256 fdd88a1c07dacbaf036742b2e3b9cb89aa968af407f2a8b2cb6618dd19c56c15); anchors and premise guard live in wal_reader_retest.py"
+    }
+  }
+}
