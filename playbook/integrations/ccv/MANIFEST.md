@@ -22,6 +22,11 @@
 
 ## 实跑结果索引（第一类·当前资格，全部绑定 1e1d8cdb4）
 
+### 门禁合并态（978c02804+02ab7b13c）重测·第二类 union ✅
+- **成功 run**：`replay-sha256/results/s2-union-b978/`（绑 978c02804）——真实 V_DELIVER+原生退出，19 commits、7 review.pass、22 mock judge（新口径），新 cert `b25c9b84…`，输入/原证明字节不变
+- **前 5 次失败全保留**：目录冲突×2（脚本工程）、误覆盖旧 stdout（已从权威回执恢复+参数化）、collection 旧格式（剧本适配 CALLER/ENTRY）、judge 计数旧口径（校验器适配 978 同票双记）
+- 配套修复：rc_lane 参数化 CCV_REPLAY_HEAD、run-canonical-union 输出目录参数化、rc_worker collection 新格式、canonical_result ≥slots 口径
+
 - **本轮 run**：`candidate-validation/results/git-handoff-1e1d8cdb4-a/`（`run-report.json` 各层 rc）
   - 21 随机：`wave/wave.json` 21/21 pass、0 skip、114/114 事件；每 case 实际节点/边在 `verdict.json.graph`（callkind 10/18/34）；全部 `source.commit=1e1d8cdb4`
   - N1 原生：`n1d/git-handoff-1e1d8cdb4-a-n1d/`（`analysis-exit.json` 真 `V_A_SYNTH→V_TRANSFORM` success；`validation.json` exit0+stop true；`n1-graph-evidence.json` 四时点 Fn16/node19/edge28/SCC1；seed17、18 批接受）
