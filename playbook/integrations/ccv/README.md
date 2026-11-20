@@ -151,5 +151,5 @@ bash replay/replay_kernel.sh <dir> <top> <rid> 4         # 仅早期 kernel 层�
 
 第一类归档仅含必要源（`fuzz/`、`candidate-validation/`、`ccv-env.sh`、本 README、
 `MANIFEST.md`、`.gitignore`），不含 results/captures/cache/日志/bin/db/私有 auth。
-第一类源码归档 `5f950839`；第二类 union/SHA 源码归档 `b9494608`；R20 源码归档版本见其 README 和最终提交记录。
+第一类源码归档 `5f950839`；第二类 union/SHA 源码归档 `b9494608`；R20 源码归档 `32d6d4a32742afc815dcd19ebf89585251e31da8`（46个责任路径，运行证据另存）。
 归档提交均为本仓本地 commit，未 push。R20 实际来源与 overlay 字节保存在本机结果目录，不能由 snapshot 目录名或 Git HEAD 单独推断。
