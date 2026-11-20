@@ -1,0 +1,14 @@
+results/
+__pycache__/
+.cache/
+cache/
+*.py[cod]
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+*.cache
+*.log
+auth.token
+lane-env.json

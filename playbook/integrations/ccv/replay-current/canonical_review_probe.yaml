@@ -1,0 +1,27 @@
+name: R20CanonicalReviewProbe
+description: Transport-only probe, not business replay evidence.
+initial_state: REVIEW
+exit_state: DONE
+states:
+  REVIEW:
+    description: Run the installed canonical reviewer against a real private artifact.
+    instructions: Transport-only Mock probe.
+    transitions:
+      - target: DONE
+        guard:
+          hard:
+            - run: test -s .ccv-config/toolchain
+          soft:
+            - type: llm_review
+              strategy: vote
+              n_reviewers: 1
+              pass_threshold: 1
+              timeout_seconds: 60
+              reviewer_tools: Read,Grep,Glob
+              criteria: Read .ccv-config/toolchain. Return the structured verdict for this explicitly simulated Mock review.
+              review_artifacts:
+                - "{{ vars.committed.external_dir }}"
+  DONE:
+    description: Probe complete; not a business endpoint.
+    instructions: Exit this probe.
+    transitions: []
