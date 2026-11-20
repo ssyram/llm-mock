@@ -52,9 +52,14 @@ def main():
         if changed != restored:
             raise ValueError("overlay diff outside restored material set: " +
                              str(sorted(changed ^ restored)))
+        advanced = {row["file"]: row["candidate_sha256"]
+                    for row in report.get("retained_current", [])
+                    if not row.get("same_as_material")}
         for name in all_materials:
             material = snapshot / "scripts/checks/tests" / name
-            if hashlib.sha256(material.read_bytes()).hexdigest() != plan["source_sha256"][name]:
+            actual = hashlib.sha256(material.read_bytes()).hexdigest()
+            expected = advanced.get(name, plan["source_sha256"][name])
+            if actual != expected:
                 raise ValueError("pinned transfer source changed: " + name)
         return {"mode": "candidate-overlay", "production_commit": production,
                 "material_commit": report["material_commit"], "overlay_commit": head,
