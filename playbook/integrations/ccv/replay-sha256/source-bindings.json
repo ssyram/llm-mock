@@ -1,0 +1,213 @@
+{
+  "current_candidate": "469d9982e0ffa6e5b8dfbc7c20ba7d9aff692a01",
+  "adapters": [
+    {
+      "path": "canonical_driver.py",
+      "sha256": "bfcb451d1f498c2a1e7cd87605a5ac49f38c72cd77d25b9d230164c262a61f6e"
+    },
+    {
+      "path": "canonical_host.py",
+      "sha256": "291339a3e9581ecac403dc0280e2f2dc74128d926c112fb2936f6669c2f81c5e"
+    },
+    {
+      "path": "canonical_mcp.py",
+      "sha256": "816aa64c28a7e2381d0624e69c2f0e8ac27bbacd30e18ef12957eea279b8006f"
+    },
+    {
+      "path": "canonical_result.py",
+      "sha256": "3dabb104e686b6a8eecc55e802cc14d03c443dd4e8894e23a1ceb6f100adabaf"
+    },
+    {
+      "path": "canonical_union.py",
+      "sha256": "f7ca32e19542495cc8303ee11b96b0fbc3b1b1e6ebf4e825435805b5cbd508c1"
+    },
+    {
+      "path": "capture_bindings.py",
+      "sha256": "f03ede2466fe065e2d662b443c9b2d20134479f8cdfe33537a03d5f0b0b42ec8"
+    },
+    {
+      "path": "freeze_run_sources.py",
+      "sha256": "cbcd4205b7114b7812115b55412cc5f7802709be137a9386741ace597021f779"
+    },
+    {
+      "path": "mock_reviewer.py",
+      "sha256": "62d8853b244367eef743a26bf233a13b784724e5fb8a56e6feee56967c768bea"
+    },
+    {
+      "path": "rc_content.py",
+      "sha256": "988e72fff4418805593cbb19c4492befdfa8e1b277e16e0c9e7b8957bf1b695a"
+    },
+    {
+      "path": "rc_fsm.py",
+      "sha256": "46b5a0944795b2bd00f838c50de0e187b5ab726d06c58e44a3d17c61ef52273c"
+    },
+    {
+      "path": "rc_lane.py",
+      "sha256": "d3c2e9a98153e3a2599d59e397962be3f55f3dbc058e914f630f2c102157b45d"
+    },
+    {
+      "path": "rc_worker.py",
+      "sha256": "cf5812032ab6a2f7918113680ac003503153ac91f5c9cca06a994152c996c598"
+    },
+    {
+      "path": "record_cleanup.py",
+      "sha256": "4feced528a7be42bb1e7163267ca25d619a4689f5c8bcf27dbb53c4079999305"
+    },
+    {
+      "path": "sha_analysis.py",
+      "sha256": "5cebcafe08c854f0ff385214d8b9b39037591ba3fbcbee7eebd722d0597e3c1f"
+    },
+    {
+      "path": "sha_intent.py",
+      "sha256": "4fe8946b47960895658ce3f02ba25bc97c45ee38b04b6896601a9d4777f72164"
+    },
+    {
+      "path": "sha_proofs.py",
+      "sha256": "8d80c9edcf5687a298821a7c8033688dd72da511aea1dcb32f995479d589fb6a"
+    },
+    {
+      "path": "sha_reviews.py",
+      "sha256": "ce4ddebc99a18b1cc44026fa2845df5aa31706b90568038b026946e8f06e4069"
+    },
+    {
+      "path": "sha_session.py",
+      "sha256": "d833bf09d37b504c98610bdb77495f893869d631b903a938856e04731e94e8b1"
+    },
+    {
+      "path": "sha_sources.py",
+      "sha256": "3a3e921b0ca3bb22d1f703df865668d0d7abada78b6e9ec86f9053ad4e7d7654"
+    },
+    {
+      "path": "sha_walk.py",
+      "sha256": "f7cbbcf6b6e9b9e721534490d685bb00ac1a484c241b41748e89f554d93a8768"
+    },
+    {
+      "path": "test_mock_reviewer.py",
+      "sha256": "6c10b7e3be6cfe8f19330bb4c8b02e6ef0ae5efab6ee971cf3aaca9c6304135c"
+    },
+    {
+      "path": "test_reconstruction.py",
+      "sha256": "b6293223f8a107cfe10f370e45fe86155304ada32013429579812a7ef4d7f5cf"
+    },
+    {
+      "path": "union_axioms.py",
+      "sha256": "67529d1f4f74139c0e809766a2b57a8e22c9798aff990cd0cc87968dafd1bf3e"
+    },
+    {
+      "path": "union_content.py",
+      "sha256": "fa6f308db25da26dd49c5dbaa622606efcb6644b356203417815f4058a9fedd5"
+    },
+    {
+      "path": "union_contract.py",
+      "sha256": "a248d9d0d824e1a9040c5cb1239b216b9f69e5abc01f86b0038976d1a5c1e5be"
+    },
+    {
+      "path": "union_finish.py",
+      "sha256": "e2db7ceee31d52abb636313396cbfcbb5e8a1b40e3ad8ef2082ff1d148259330"
+    },
+    {
+      "path": "union_result.py",
+      "sha256": "2b38dfa2b16ff00b8ec0fc7caf40567ad867b46fbbd59a095207854b2eb860a2"
+    },
+    {
+      "path": "union_sources.py",
+      "sha256": "f81639338fb8b7066f9f615ad2bd178886b927d98c46f67207a436566c6682c0"
+    },
+    {
+      "path": "union_summary.py",
+      "sha256": "4f84cf9ff6d3a14f930af59c939012146f576d4607b0e1fe44292436fe698fb9"
+    },
+    {
+      "path": "union_walk.py",
+      "sha256": "624fd8dfcaf1530944c194f3d8696252ee1e5920d5a350b3c061942eb48e76c0"
+    },
+    {
+      "path": "run-canonical-union.sh",
+      "sha256": "165ff3eb8766bb6f48233c4990dae1969d606b3f099d50cc78e329f3c24421aa"
+    },
+    {
+      "path": "run-counterexample.sh",
+      "sha256": "6decaaa0bccc4284e99014ba99077044cdf6d704ec58084068faf7ff256551db"
+    },
+    {
+      "path": "run-semantic.sh",
+      "sha256": "bbd074b2071094994b7258faee816d558b60d183295a155d4c5795bb2a037c3e"
+    },
+    {
+      "path": "run-union.sh",
+      "sha256": "3072d1cca7b19c455590bfb6e4fcd89e0b3e4a48afa40f7e25344660b873d8c8"
+    },
+    {
+      "path": "compat/borrow_alignment.v",
+      "sha256": "d757e4b5f61d386f75ee75eba492c3ce953e8351af78c1973b328b63e1158c74"
+    },
+    {
+      "path": "compat/print_assumptions.v",
+      "sha256": "551d44e78c7c4b47e450c2c1fc3c5b3ed6d2bcd3194c6d6f0b42895a2221ed09"
+    }
+  ],
+  "counterexample_sources": [
+    {
+      "logical_source": "alloc_iface.v",
+      "real_source": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-sha2/workspaces/s2-sha2/proof/vst/alloc_iface.v",
+      "sha256": "2d1f80c10ee5ba03dd7747009202ef78d95cdfa730c03024d3e1355f67336a49"
+    },
+    {
+      "logical_source": "alloc_min.v",
+      "real_source": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-sha2/workspaces/s2-sha2/proof/vst/alloc_min.v",
+      "sha256": "6e7fba1e46ec8e430efb60f9ecb9b0d8fe0eb3e2abeda8e9bd649d5f3182e09a"
+    },
+    {
+      "logical_source": "borrow_alignment.v",
+      "real_source": "/Users/ssyram/workspace/ai-tools/mock-with-pi/playbook/integrations/ccv/replay-sha256/compat/borrow_alignment.v",
+      "sha256": "d757e4b5f61d386f75ee75eba492c3ce953e8351af78c1973b328b63e1158c74"
+    },
+    {
+      "logical_source": "cs_sha2_256.v",
+      "real_source": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-sha2/workspaces/s2-sha2/proof/vst/cs_sha2_256.v",
+      "sha256": "202fd1ccb88cbc41caf50ba224c65a015f53376eedf318512f9750ff86c10a78"
+    },
+    {
+      "logical_source": "lifecycle_core.v",
+      "real_source": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-sha2/workspaces/s2-sha2/proof/vst/lifecycle_core.v",
+      "sha256": "20ef3f8751ebe4c58aa380451de59f78002d863862ba724f41d3e2d8feb1c3f3"
+    },
+    {
+      "logical_source": "lifecycle_sat.v",
+      "real_source": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-sha2/workspaces/s2-sha2/proof/vst/lifecycle_sat.v",
+      "sha256": "c441c0ee011a2ac00768bd2e78d2ff29f88c1e11879d7351dd247f6d56c6f70c"
+    },
+    {
+      "logical_source": "rep_sha2_256.v",
+      "real_source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/rep_sha2_256.v",
+      "sha256": "5f97bda080918339ce46ac479430b5c21057c36fdb8b6bae9dbbdc9b78f9bafb"
+    },
+    {
+      "logical_source": "sha2_256.v",
+      "real_source": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-sha2/workspaces/s2-sha2/proof/vst/sha2_256.v",
+      "sha256": "d15c22d76e82642d40e62bdd233ef72e14dc6c1282d55ebd99786e5394e10453"
+    }
+  ],
+  "current_protocol": [
+    {
+      "path": "scripts/checks/formal/gen_lifecycle.py",
+      "sha256": "1814894ef5bdb42fda95a042a99c527674482dca9f4502d9386012a4e1fbde8a"
+    },
+    {
+      "path": "scripts/checks/formal/coqlib/lifecycle_core.v",
+      "sha256": "20ef3f8751ebe4c58aa380451de59f78002d863862ba724f41d3e2d8feb1c3f3"
+    },
+    {
+      "path": "scripts/checks/formal/coqlib/lifecycle_sat.v",
+      "sha256": "c441c0ee011a2ac00768bd2e78d2ff29f88c1e11879d7351dd247f6d56c6f70c"
+    }
+  ],
+  "counterexample_kernel_artifact": {
+    "path": "/Users/ssyram/workspace/ai-tools/mock-with-pi/playbook/integrations/ccv/replay-sha256/compat/kernel/borrow_alignment.vo",
+    "bytes": 18476,
+    "sha256": "921f7b7e5c6235baa0a0a63e804c83a0abd6e723e3ca2657d300c9e8d9b04333"
+  },
+  "counterexample_compile_log": "compat/kernel-build.log",
+  "counterexample_assumptions_log": "compat/assumptions.log",
+  "raw_private_environment_or_token_included": false
+}

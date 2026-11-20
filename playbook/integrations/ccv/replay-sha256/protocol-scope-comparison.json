@@ -1,0 +1,23 @@
+{
+  "classification": "shared lifecycle protocol compatibility issue; not attributed to SQL reader/journal candidate change",
+  "comparisons": [
+    {
+      "path": "scripts/checks/formal/gen_lifecycle.py",
+      "c7_sha256": "1814894ef5bdb42fda95a042a99c527674482dca9f4502d9386012a4e1fbde8a",
+      "469_sha256": "1814894ef5bdb42fda95a042a99c527674482dca9f4502d9386012a4e1fbde8a",
+      "equal": true
+    },
+    {
+      "path": "scripts/checks/formal/coqlib/lifecycle_core.v",
+      "c7_sha256": "20ef3f8751ebe4c58aa380451de59f78002d863862ba724f41d3e2d8feb1c3f3",
+      "469_sha256": "20ef3f8751ebe4c58aa380451de59f78002d863862ba724f41d3e2d8feb1c3f3",
+      "equal": true
+    },
+    {
+      "path": "scripts/checks/formal/coqlib/lifecycle_sat.v",
+      "c7_sha256": "c441c0ee011a2ac00768bd2e78d2ff29f88c1e11879d7351dd247f6d56c6f70c",
+      "469_sha256": "c441c0ee011a2ac00768bd2e78d2ff29f88c1e11879d7351dd247f6d56c6f70c",
+      "equal": true
+    }
+  ]
+}

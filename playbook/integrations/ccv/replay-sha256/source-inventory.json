@@ -1,0 +1,459 @@
+{
+  "historical_deliver": "b7b86d2f81705016373edf71e9a1566c387933aa",
+  "reconstruction": "从已证明原件重建，非旧原文",
+  "sources": [
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/original-delivery/cert.json",
+      "sha256": "ada032601cda5d2b29be2a5b9a0e8195f32e19ef4092fa26b6c7f3afc4b867c4",
+      "bytes": 61122
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/original-delivery/assumptions-justification.md",
+      "sha256": "8645e7240ef858778b3634d2550abb4c0090fa4cc122c5a35b9693982a8dc690",
+      "bytes": 9004
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/source-chain/run/input/targets.yaml",
+      "sha256": "9731a635147ba6959cffa442af69f30bc57d81e606d74449b2cb9f670f051b05",
+      "bytes": 65
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/alloc_ef.v",
+      "sha256": "f4912b79e9d4c3a1b4888b99f9a5cad487ecda2e00ccc4a3689426b35f31f173",
+      "bytes": 5446
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/alloc_iface.v",
+      "sha256": "2d1f80c10ee5ba03dd7747009202ef78d95cdfa730c03024d3e1355f67336a49",
+      "bytes": 5472
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/alloc_min.v",
+      "sha256": "6e7fba1e46ec8e430efb60f9ecb9b0d8fe0eb3e2abeda8e9bd649d5f3182e09a",
+      "bytes": 10879
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/asi_noasm_sha256.v",
+      "sha256": "7e3b2387395de06d1e406ae817cd53385ab80f92b853334bd07ebb3ca78423fe",
+      "bytes": 1256
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/asi_sha2_256.v",
+      "sha256": "ce0932d16a9eb2ae4d49518088f11004248e5568da5d1e36e963c02895baba9a",
+      "bytes": 3058
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/cb_newbody.v",
+      "sha256": "1f3a453575bda0fe9581777418a72f8ca90588c3b3b7a296c6d2b890ac07aeb2",
+      "bytes": 126856
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/cb_std.v",
+      "sha256": "6d6bec53249211cdfc387195a9a85df709cd897e80f5c1e8e577ace729af92da",
+      "bytes": 150634
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/cce_noasm_sha256.v",
+      "sha256": "f988329b7ba824ccdebecd4cd43f84a4c4295f84b04c1e148f6b927caa9de0fb",
+      "bytes": 686
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/cce_sha2_256.v",
+      "sha256": "c5b66d33c9fd63c7351a04d13d96bd4fa2df3dfdc35af4e1702451ef1850e106",
+      "bytes": 1092
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/ccv_vsu_tactics.v",
+      "sha256": "9a37980ae9fdc6fc6b2be74a7e5445ad1cea1e1a650d97ff11fad37acfefbf1a",
+      "bytes": 7860
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/BSL_ERR_PushError.v",
+      "sha256": "770b8d51cabab4047a1ffafdf95695f8ee65fb7dcc4069a61b59326cfe4ee1fa",
+      "bytes": 2336
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/BSL_SAL_Calloc.v",
+      "sha256": "a776cfe20095fce4de04bd9fdec50a11b061ea0303cc1689bd4e75c55e602db2",
+      "bytes": 2566
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/BSL_SAL_CleanseData.v",
+      "sha256": "901bd1810965610010c788c5dd04f2a2cb92e1d1473027338961fa0baae20c2b",
+      "bytes": 2340
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/BSL_SAL_ClearFree.v",
+      "sha256": "d8f92701f0efcd4ae0f18ca3a86cff2335d97b0d54569323275b7dbdbe56ec6a",
+      "bytes": 1682
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/BSL_SAL_Free.v",
+      "sha256": "38c0b1e5a0f1365b3c5a8ede77d8eb6ba791c801948046128d96f8534189ed0b",
+      "bytes": 1650
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/CRYPT_MdCommonGetParam.v",
+      "sha256": "0436ab507487badcad3329d8e6cd5953ae79b3a374827c7931ffba9a7bcfae90",
+      "bytes": 4232
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/memcpy.v",
+      "sha256": "8cd908ad589c4b4b8cc99c49c079023f9662fba95dabf8578ff722a567d6fa53",
+      "bytes": 2834
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/contract_extern/memset.v",
+      "sha256": "fd59a1473bd5fc1c42219a3c2657bfd5e48d35f186aec46a2af060b01d624c95",
+      "bytes": 3223
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/cs_noasm_sha256.v",
+      "sha256": "698065ed981ee891cb73cf88ee70fe24d9cf01c27678922905f3384fc6937da2",
+      "bytes": 811
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/cs_sha2_256.v",
+      "sha256": "202fd1ccb88cbc41caf50ba224c65a015f53376eedf318512f9750ff86c10a78",
+      "bytes": 803
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/lemmas_bytes.v",
+      "sha256": "245bd25d97ba2631432c8173db85d2beb881f3ef1b040204d891b53da6371171",
+      "bytes": 14701
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/lemmas_lc_bridges.v",
+      "sha256": "9352c0fd732e598807af7e00df520310a2064336a6cf7dab07eb9e08905403d7",
+      "bytes": 11903
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/lifecycle.v",
+      "sha256": "d1fa7676bad7e31bb64a37a99d20fe4bb0ee88918c7461dc140c975b6cf95d92",
+      "bytes": 497913
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/lifecycle_roof.v",
+      "sha256": "06e074d5a20049e804c10e476ac9c92f4d32b824e59f9bc965fca34957174aea",
+      "bytes": 3307
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/link.v",
+      "sha256": "1a991d8a6ffa24c209dda037e84a9bdae2eefd3e4e259a397b57a4fbf112e2f5",
+      "bytes": 3174
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/noasm_sha256.v",
+      "sha256": "fb674eaf777bab21d70e19eb89f08240cc18f62717d296c7ff7fb78dc74127f6",
+      "bytes": 369649
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/probe_free.v",
+      "sha256": "595f33cb54a1e42f31d6444d76723adbce0357310c8965269dff05cf9e67254d",
+      "bytes": 41701
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/probe_pw.v",
+      "sha256": "4c56a15c97b749ac0c473f72cf6c2631ff30e69dd44e54fe53e477f54aacf984",
+      "bytes": 998
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/probe_zl_tmp.v",
+      "sha256": "6495c529103b0517cdde52c180b83dfa0d66b57b6667654891c2db783faf137a",
+      "bytes": 536
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/rep_noasm_sha256.v",
+      "sha256": "9c24bdafc0140215792ac53d6ad3330fcbf12fa192b3046417dc8229d01ac9ed",
+      "bytes": 5753
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/rep_sha2_256.v",
+      "sha256": "5f97bda080918339ce46ac479430b5c21057c36fdb8b6bae9dbbdc9b78f9bafb",
+      "bytes": 77259
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/rocq_mcp_cache_3330138_.v",
+      "sha256": "039fdc9a00310bc2d8b8c58f93fd885cb8202938f7967d4c9f936dd377c951cb",
+      "bytes": 256
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/rocq_mcp_cache_342646_.v",
+      "sha256": "4fabdff0412e0c5ae9c6986b02930b5777e736c762c63c353b84b45af9db1401",
+      "bytes": 218
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/sha2_256.v",
+      "sha256": "d15c22d76e82642d40e62bdd233ef72e14dc6c1282d55ebd99786e5394e10453",
+      "bytes": 105475
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/BSL_ERR_PushError.v",
+      "sha256": "99cc578f749c12ad5398d5922bf713da1462cbb0f557c423b4b38653f3074dc1",
+      "bytes": 1309
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/BSL_SAL_Calloc.v",
+      "sha256": "3be5f4303408174bc4b9092b45dc9c876e28aff39db4baec93139718c1053923",
+      "bytes": 1263
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/BSL_SAL_CleanseData.v",
+      "sha256": "49c562dceb68a0b7c4cd822cfa21c11058570c33390e219c292f4b912fb320db",
+      "bytes": 1319
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/BSL_SAL_ClearFree.v",
+      "sha256": "42a7786f3a5a8c4be4618580124963c77565d8dff69343dc364f5557a0478b04",
+      "bytes": 1297
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/BSL_SAL_Free.v",
+      "sha256": "8851ac05799a9d1b14301dea32962e8c88bef5a87a5428171155c19f33457444",
+      "bytes": 1230
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/CRYPT_MdCommonGetParam.v",
+      "sha256": "26688812f3de6c627dd518631837958a6a2ad9e666b75ddc71baf971de1f096a",
+      "bytes": 1383
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/memcpy.v",
+      "sha256": "33e0a98b9d9b3d486810e69be655cd1426728268c58033fc7acaf7bc78018a16",
+      "bytes": 1188
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_extern/memset.v",
+      "sha256": "91530fb5e3b2640eca522457477ddb6ef72f2bb8d4c97a2bb5a31600f1ef51a3",
+      "bytes": 1188
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_noasm_sha256.v",
+      "sha256": "5199b44efcebb62ea4ba74128372cf0a2ccb3de484bee0ab9e020b80497dcc9c",
+      "bytes": 2837
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/spec_sha2_256.v",
+      "sha256": "de1a6111b787b09e536a1491caaa643abe77e92a2a729cfb841363f69db5ba9a",
+      "bytes": 23106
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/tmpq/q2.v",
+      "sha256": "3818078439d3840a58a840f12ad324b549fb08f600d6ca858ea9a3bcc43cba0a",
+      "bytes": 276
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/tmpq/q3.v",
+      "sha256": "3e056095244f321426e7bf5eda1ec1e50250be1e605f57db95ba059c091d122f",
+      "bytes": 469
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_noasm_sha256.v",
+      "sha256": "18d55930d87d936d2443c39f5e67dcec0cc271d29c4695198b62255bb849b04d",
+      "bytes": 1851
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_noasm_sha256_CompressBlock.v",
+      "sha256": "ae858043c6d028a80e07c00c6824c249e8726ac982ef4f0abfb8e9594979c25d",
+      "bytes": 69034
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_noasm_sha256_SHA256CompressMultiBlocks.v",
+      "sha256": "577403bf83fada6ec09c0bbd698b859aaf0070f3a20529ca62e651cf18db91cb",
+      "bytes": 10955
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256.v",
+      "sha256": "47ab88b819e79cd274d1220a6f699666acda785b7b875830ca3434a9d96a0458",
+      "bytes": 5431
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA256_MB.v",
+      "sha256": "ec83897eb5b6308de49d6e1e9ac16d0ad8dcb364924e93b92cb6f6287a69276c",
+      "bytes": 4817
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA256_MBFinal.v",
+      "sha256": "fdba5e869e2e9ccbefc7d61190cc4c64b1a521f4ac604ab456067a331c47798c",
+      "bytes": 4847
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA256_MBFreeCtx.v",
+      "sha256": "2b5517b5a1f24d94f5f35d6ffdf10b4606147bc9978381dd11f1cc86a4406497",
+      "bytes": 25423
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA256_MBInit.v",
+      "sha256": "05752ba93ceca64cb3ea98e158285c46476858e6de5a16f2b1dca17dd28c1c12",
+      "bytes": 4849
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA256_MBNewCtx.v",
+      "sha256": "f1dd7c608854abde4074b675854322fb8abdd8384ce3fbda41d7e1468faf0de0",
+      "bytes": 22414
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA256_MBUpdate.v",
+      "sha256": "9cc523b85ef7b4bb3c18099301129d420abd8c8d8b487083af8b84e3659a4b79",
+      "bytes": 4853
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_224_GetParam.v",
+      "sha256": "6cbb47522ff6c0776df2d4c08752348db178589829a14dc7540b1ce4097018df",
+      "bytes": 5278
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_224_Init.v",
+      "sha256": "a2b190acee01de9beec794aeff45a7bf3f8357e94aed6acf390545c2ba75ec56",
+      "bytes": 28860
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_224_InitEx.v",
+      "sha256": "b43652854cfd90936e6a834dbc675e624495828f704cdae433ea806e48dd6876",
+      "bytes": 5462
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_CopyCtx.v",
+      "sha256": "fe0375dda35bbd0a110e4ce9e3de25d69ebae7a2696fd15242bfe92a2e8d93eb",
+      "bytes": 11324
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_Deinit.v",
+      "sha256": "14f9d907574bfa0973c736c90bb7cf84e40c8fd502b71d584920d5293f55b9e1",
+      "bytes": 8350
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_DupCtx.v",
+      "sha256": "0aa0793479834c91904cf743d389d1dc4ed8645f7f3e785afa7523f619863e45",
+      "bytes": 8016
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_Final.v",
+      "sha256": "d21a230762f2b02ccdda9f340e9a191f7abec70520313e9adab35f238471fdbe",
+      "bytes": 150538
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_FreeCtx.v",
+      "sha256": "5bc377faf6a764e54667c4f3abf6d82a430cd8b3164f61e4674d93cc1a976099",
+      "bytes": 4628
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_GetParam.v",
+      "sha256": "054e7b5b83fa24e654e2b893c4d32df6e3a6aaa1e1671d3ff54cd28cabae251f",
+      "bytes": 5220
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_Init.v",
+      "sha256": "2eb0c56207e3db2bb1eba969d45d44a66d8b7e770d6d82450d6bea92cc2cd3a6",
+      "bytes": 32875
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_InitEx.v",
+      "sha256": "4aa5ead0b7c34ad7d7ae09d31bbc0dc6bd11ea42ab3d0483ea4eae20b36df221",
+      "bytes": 5574
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_NewCtx.v",
+      "sha256": "1cc73334d445717c7579b201a52a89e0e3714bef345eb5455a889f95f003b63a",
+      "bytes": 4677
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_NewCtxEx.v",
+      "sha256": "f4cf10b0b6a31bcfd8446b95e1581a48770610349c1a1c079b77a6822738ae47",
+      "bytes": 4687
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CRYPT_SHA2_256_Update.v",
+      "sha256": "8536c4dc8c34e2a609f42fe9b8f7db79ce701ca2833a416d101bbf6d616d72b5",
+      "bytes": 117178
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_CheckIsCorrupted.v",
+      "sha256": "22eebd17a365715d5934c1803d80533ce769740a074a46889fb434bcb1138c4a",
+      "bytes": 46913
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_FinalParamIsValid.v",
+      "sha256": "a9785852914e0f6705f4a3b1d7449be595aed3c316f8d9e8ee1e09663e360353",
+      "bytes": 40665
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/proof/vst/verif_sha2_256_UpdateParamIsValid.v",
+      "sha256": "7eee50a823c28b0a7a3b045db64bd7b6d59d6c209ad7b6497923e214a93ceffd",
+      "bytes": 25745
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/source-chain/run/input/src/noasm_sha256.i",
+      "sha256": "e38d020dad14dcd2920c0528e31b92fc958fe1609f66d760cd5547837dee7936",
+      "bytes": 153068
+    },
+    {
+      "source": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/source-chain/run/input/src/sha2_256.i",
+      "sha256": "1634023bd7b261a4beda9eb6d6cf3dc8a132a87b2eddf8a9e43f601fee2b94b0",
+      "bytes": 152091
+    }
+  ],
+  "input_comparisons": [
+    {
+      "archive": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/source-chain/run/input/src/sha2_256.i",
+      "tests": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/tests/sha256/sha2_256.i",
+      "equal": true
+    },
+    {
+      "archive": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/verifications/sha256-memory_safety_leak_freedom_lifecycle-mcp-2026-09-28/source-chain/run/input/src/noasm_sha256.i",
+      "tests": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv/tests/sha256/noasm_sha256.i",
+      "equal": true
+    }
+  ],
+  "functions": [
+    "noasm_sha256::CompressBlock",
+    "noasm_sha256::SHA256CompressMultiBlocks",
+    "sha2_256::CRYPT_SHA256_MB",
+    "sha2_256::CRYPT_SHA256_MBFinal",
+    "sha2_256::CRYPT_SHA256_MBFreeCtx",
+    "sha2_256::CRYPT_SHA256_MBInit",
+    "sha2_256::CRYPT_SHA256_MBNewCtx",
+    "sha2_256::CRYPT_SHA256_MBUpdate",
+    "sha2_256::CRYPT_SHA2_224_GetParam",
+    "sha2_256::CRYPT_SHA2_224_Init",
+    "sha2_256::CRYPT_SHA2_224_InitEx",
+    "sha2_256::CRYPT_SHA2_256_CopyCtx",
+    "sha2_256::CRYPT_SHA2_256_Deinit",
+    "sha2_256::CRYPT_SHA2_256_DupCtx",
+    "sha2_256::CRYPT_SHA2_256_Final",
+    "sha2_256::CRYPT_SHA2_256_FreeCtx",
+    "sha2_256::CRYPT_SHA2_256_GetParam",
+    "sha2_256::CRYPT_SHA2_256_Init",
+    "sha2_256::CRYPT_SHA2_256_InitEx",
+    "sha2_256::CRYPT_SHA2_256_NewCtx",
+    "sha2_256::CRYPT_SHA2_256_NewCtxEx",
+    "sha2_256::CRYPT_SHA2_256_Update",
+    "sha2_256::CheckIsCorrupted",
+    "sha2_256::FinalParamIsValid",
+    "sha2_256::UpdateParamIsValid"
+  ],
+  "api_functions": [
+    "noasm_sha256::SHA256CompressMultiBlocks",
+    "sha2_256::CRYPT_SHA256_MB",
+    "sha2_256::CRYPT_SHA256_MBFinal",
+    "sha2_256::CRYPT_SHA256_MBFreeCtx",
+    "sha2_256::CRYPT_SHA256_MBInit",
+    "sha2_256::CRYPT_SHA256_MBNewCtx",
+    "sha2_256::CRYPT_SHA256_MBUpdate",
+    "sha2_256::CRYPT_SHA2_224_GetParam",
+    "sha2_256::CRYPT_SHA2_224_Init",
+    "sha2_256::CRYPT_SHA2_224_InitEx",
+    "sha2_256::CRYPT_SHA2_256_CopyCtx",
+    "sha2_256::CRYPT_SHA2_256_Deinit",
+    "sha2_256::CRYPT_SHA2_256_DupCtx",
+    "sha2_256::CRYPT_SHA2_256_Final",
+    "sha2_256::CRYPT_SHA2_256_FreeCtx",
+    "sha2_256::CRYPT_SHA2_256_GetParam",
+    "sha2_256::CRYPT_SHA2_256_Init",
+    "sha2_256::CRYPT_SHA2_256_InitEx",
+    "sha2_256::CRYPT_SHA2_256_NewCtx",
+    "sha2_256::CRYPT_SHA2_256_NewCtxEx",
+    "sha2_256::CRYPT_SHA2_256_Update"
+  ],
+  "historical_results_are_current_results": false
+}

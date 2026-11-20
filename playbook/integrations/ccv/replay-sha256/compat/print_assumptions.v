@@ -1,0 +1,7 @@
+Set Default Timeout 300.
+Require Import borrow_alignment.
+Print Assumptions actual_ctx_layout.
+Print Assumptions archived_raw_configuration_is_satisfiable.
+Print Assumptions client_pointer_has_no_protocol_size.
+Print Assumptions no_pointer_preserving_borrow_encoding.
+Print Assumptions no_full_domain_borrow_embedding.

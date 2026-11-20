@@ -1,0 +1,184 @@
+{
+  "candidate": "469d9982e0ffa6e5b8dfbc7c20ba7d9aff692a01",
+  "snapshot": "/Users/ssyram/.ccv-mock-replay-sha256/snap-469d9982e0ffa6e5b8dfbc7c20ba7d9aff692a01",
+  "actual_job_log_created_at": 1795145361.2033734,
+  "all_runtime_sources_unchanged_since_job_start": true,
+  "runtime_sources": [
+    {
+      "path": "run-canonical-union.sh",
+      "sha256": "165ff3eb8766bb6f48233c4990dae1969d606b3f099d50cc78e329f3c24421aa",
+      "mtime": 1795145231.711832
+    },
+    {
+      "path": "canonical_union.py",
+      "sha256": "f7ca32e19542495cc8303ee11b96b0fbc3b1b1e6ebf4e825435805b5cbd508c1",
+      "mtime": 1795144865.2271366
+    },
+    {
+      "path": "canonical_mcp.py",
+      "sha256": "816aa64c28a7e2381d0624e69c2f0e8ac27bbacd30e18ef12957eea279b8006f",
+      "mtime": 1795144310.9243882
+    },
+    {
+      "path": "canonical_driver.py",
+      "sha256": "bfcb451d1f498c2a1e7cd87605a5ac49f38c72cd77d25b9d230164c262a61f6e",
+      "mtime": 1795144801.6124868
+    },
+    {
+      "path": "canonical_host.py",
+      "sha256": "291339a3e9581ecac403dc0280e2f2dc74128d926c112fb2936f6669c2f81c5e",
+      "mtime": 1795144963.325582
+    },
+    {
+      "path": "canonical_result.py",
+      "sha256": "3dabb104e686b6a8eecc55e802cc14d03c443dd4e8894e23a1ceb6f100adabaf",
+      "mtime": 1795145209.8095088
+    },
+    {
+      "path": "mock_reviewer.py",
+      "sha256": "62d8853b244367eef743a26bf233a13b784724e5fb8a56e6feee56967c768bea",
+      "mtime": 1795144335.3145218
+    },
+    {
+      "path": "union_walk.py",
+      "sha256": "624fd8dfcaf1530944c194f3d8696252ee1e5920d5a350b3c061942eb48e76c0",
+      "mtime": 1795142149.3247254
+    },
+    {
+      "path": "union_content.py",
+      "sha256": "fa6f308db25da26dd49c5dbaa622606efcb6644b356203417815f4058a9fedd5",
+      "mtime": 1795142026.6834612
+    },
+    {
+      "path": "union_summary.py",
+      "sha256": "4f84cf9ff6d3a14f930af59c939012146f576d4607b0e1fe44292436fe698fb9",
+      "mtime": 1795142091.3641708
+    },
+    {
+      "path": "union_sources.py",
+      "sha256": "f81639338fb8b7066f9f615ad2bd178886b927d98c46f67207a436566c6682c0",
+      "mtime": 1795142003.897179
+    },
+    {
+      "path": "union_contract.py",
+      "sha256": "a248d9d0d824e1a9040c5cb1239b216b9f69e5abc01f86b0038976d1a5c1e5be",
+      "mtime": 1795143344.4575074
+    },
+    {
+      "path": "union_finish.py",
+      "sha256": "e2db7ceee31d52abb636313396cbfcbb5e8a1b40e3ad8ef2082ff1d148259330",
+      "mtime": 1795143830.7947047
+    },
+    {
+      "path": "union_axioms.py",
+      "sha256": "67529d1f4f74139c0e809766a2b57a8e22c9798aff990cd0cc87968dafd1bf3e",
+      "mtime": 1795143812.6296961
+    },
+    {
+      "path": "sha_session.py",
+      "sha256": "d833bf09d37b504c98610bdb77495f893869d631b903a938856e04731e94e8b1",
+      "mtime": 1795142115.2511942
+    },
+    {
+      "path": "sha_proofs.py",
+      "sha256": "8d80c9edcf5687a298821a7c8033688dd72da511aea1dcb32f995479d589fb6a",
+      "mtime": 1795141369.460233
+    },
+    {
+      "path": "rc_lane.py",
+      "sha256": "d3c2e9a98153e3a2599d59e397962be3f55f3dbc058e914f630f2c102157b45d",
+      "mtime": 1795143332.0970058
+    },
+    {
+      "path": "rc_fsm.py",
+      "sha256": "46b5a0944795b2bd00f838c50de0e187b5ab726d06c58e44a3d17c61ef52273c",
+      "mtime": 1795142120.2785563
+    },
+    {
+      "path": "rc_worker.py",
+      "sha256": "cf5812032ab6a2f7918113680ac003503153ac91f5c9cca06a994152c996c598",
+      "mtime": 1795142120.2781117
+    },
+    {
+      "path": "union_result.py",
+      "sha256": "2b38dfa2b16ff00b8ec0fc7caf40567ad867b46fbbd59a095207854b2eb860a2",
+      "mtime": 1795142471.1723673
+    },
+    {
+      "path": "rc_content.py",
+      "sha256": "988e72fff4418805593cbb19c4492befdfa8e1b277e16e0c9e7b8957bf1b695a",
+      "mtime": 1795140865.9973543
+    },
+    {
+      "path": "sha_sources.py",
+      "sha256": "3a3e921b0ca3bb22d1f703df865668d0d7abada78b6e9ec86f9053ad4e7d7654",
+      "mtime": 1795140476.8243663
+    }
+  ],
+  "native_binaries": [
+    {
+      "path": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/fsm-runtime-caller-callee-closure-v1/oi/bin/mcp-server-fsm-client",
+      "sha256": "37db8cce5eb8e3591b67f6932b289f5461778ffa040a81e7424dfd8c7916bb89"
+    },
+    {
+      "path": "/Users/ssyram/workspace/work-fv/c-code-verify/.local/fsm-runtime-caller-callee-closure-v1/oi/bin/mcp-server-fsm-hook",
+      "sha256": "def813a1f8e0c35ec2239e49c9b470eeb678dab9891da7c24ce4e4e5c1331135"
+    },
+    {
+      "path": "/Users/ssyram/workspace/work-fv/c-code-verify/.pi/01a1e92d-d955-7243-865d-871702e1c484/rebase-x86-runtime-ready/oi/bin/mcp-server-fsm",
+      "sha256": "6ff35a889c9d05d7aa611d71b988f32f4401d771edeaa660f7b4de43c3d4ad2e"
+    }
+  ],
+  "registered_skills": [
+    {
+      "name": "CCodeVerify",
+      "registered_tree_hash": null
+    },
+    {
+      "name": "ccv-analysis-external",
+      "registered_tree_hash": null
+    },
+    {
+      "name": "ccv-analysis-scc",
+      "registered_tree_hash": null
+    },
+    {
+      "name": "ccv-analysis-sp-td",
+      "registered_tree_hash": null
+    },
+    {
+      "name": "ccv-analysis-wp-bu",
+      "registered_tree_hash": null
+    }
+  ],
+  "actual_main_native_exit": {
+    "result": "success",
+    "from": "V_DELIVER",
+    "to": "_fsm_exit",
+    "fsm_name": "CCodeVerify",
+    "evidence": null,
+    "const_vars": {
+      "session_id": "s2-union-canonical",
+      "agent_id": "main",
+      "external_dir": "/Users/ssyram/.ccv-mock-replay-sha256/lanes/s2-union-canonical/workspaces/s2-union-canonical",
+      "toolchain_switch": "fcil",
+      "parallel_worker_capacity": "2"
+    },
+    "vars_before": {
+      "source_baseline_commit": "df967fdf7a39255af90b7b5776537f30e7ad5ca8",
+      "analysis_review_decision": "NONE",
+      "status_start_commit": "ed18b8cf4d56c9e7dee2e0572c1b43ff1ead9d61",
+      "status_agent_commit": "79dc22d6ac634038505271165830b485c2011340"
+    },
+    "vars_after": {
+      "source_baseline_commit": "df967fdf7a39255af90b7b5776537f30e7ad5ca8",
+      "analysis_review_decision": "NONE",
+      "status_start_commit": "ed18b8cf4d56c9e7dee2e0572c1b43ff1ead9d61",
+      "status_agent_commit": "79dc22d6ac634038505271165830b485c2011340"
+    }
+  },
+  "validation_sha256": "f9b80c03e46080c5074dd63a330ac5662aa0ef758ee6ce70492bcc5f922f3373",
+  "cert_sha256": "914e5d9a8583750fecd4c32c04d6621aa37f34f80a1a6487f33db2b8bbc0c75d",
+  "mock_reviewer_calls": 11,
+  "review_passes": 7
+}
