@@ -1,24 +1,24 @@
 # CCV integration suites（CCA→CCV 验收 Mock 套件 · 唯一总入口）
 
 本目录是 Mock 仓的 CCV 验收集成目录：不改 Mock 核心、不动 CCA 在跑 lane、不动共享
-mounts/runtime；CCV 仓 `.local/MAIN-cca-to-ccv` 全程只读使用。本文件是人话剧本总入口；
+mounts/runtime；受验源码按每轮实际版本绑定使用，R20 的已提交交付门热更单列前后缀。本文件是人话剧本总入口；
 长细节在各子目录 README（见布局表），本文只保留最新结论与索引，不重复展开。
 
 ## 这套件做什么 / 不做什么
 
 - **做**：在本机用真实 OC/FSM/生产 CLI/Git/门，对指定 CCV 候选做两类验收——第一类随机
   Analysis 套件（N0 历史 + 七向随机 U1–U7 + N1 原生 + 29 份迁移慢材料 T1–T5 + 候选重绑入口）；
-  第二类固定旧 proof 回放（`replay/`=kernel 层重编，`replay-current/`=当前候选全状态链）。
+  第二类固定旧 proof 回放（`replay-current/`=R20，`replay-sha256/`=历史 union 正场景及 SHA256 兼容反例）；`replay/` 仅保留早期 kernel 层材料。
 - **不做**：不证明 CCV 产品语义全局正确、不证明 Mock 回复的语义质量、不冒充真实人审、
-  不回放任何历史 toolResult/PASS 文本、不把 HTTP 契约层当 OC/gate 全链、不跑真实 Flash
-  （未启动，待用户范围裁决）。
+  不回放任何历史 toolResult/PASS 文本、不把 HTTP 契约层当 OC/gate 全链。真实 Flash 对照在仓外独立运行，不计作 Mock 结果。
 
 ## 两类当前状态（截至本归档）
 
 | 类 | 状态 |
 |---|---|
 | 第一类 随机 Analysis | **已按批准范围实测闭合**（详见下），资格绑定 production `1e1d8cdb4…` |
-| 第二类 固定旧 proof 回放 | **未完成**：RC1 卡 `V_CONTRACT` 共同 DEV `node_sat` 协议迁移（`lifecycle_edges.v:36` 新 `GA` 参数传入旧 `node_rep` share 位；仅 `compat/size_bridge.v` 部分桥闭合）；第二条旧原文不可访问（MLDSA 7/06 缺原分析/合同链）。真实 Flash 未启动待用户 35 裁决；独立 Sol 最终验收 `convincing.md` 仍 pending。见 `replay-current/README.md` |
+| 第二类 固定旧 proof 回放 | **两条真实交付**：R20 的 469 证明/确认前缀＋54d8cc04 三文件交付后缀；历史 union 在 469 上 canonical 全链。二者均实际内核编译、新 cert、原生退出；模型裁决和人审为显式 Mock，不是自主业务模型/真人背书。SHA256 另有保持原借入域不兼容的闭合反例，未冒称成功。 |
+| 真实 Flash / 最终验收 | 同源 106 函数候选469 / DEV df6 原根运行与监护继续；尚无完成比较，不宣称提速或质量优胜。一次独立 Sol 验收和 `convincing.md` 待全部材料齐备。 |
 
 ## 第一类实测结论（run `candidate-validation/results/git-handoff-1e1d8cdb4-a/`）
 
@@ -53,7 +53,9 @@ mounts/runtime；CCV 仓 `.local/MAIN-cca-to-ccv` 全程只读使用。本文件
 | `ccv-env.sh` | 共享路径/版本绑定；`CCV_MOCK_CANDIDATE=<SHA>` 显式候选重绑（默认 c7 旧入口不变） |
 | `fuzz/` | 第一类主目录：`README.md`=N0/U1–U7/T1–T5 长剧本；`complex-n1/`=N1 剧本（源与 README 已入 provenance hash，不改字节） |
 | `candidate-validation/` | 候选真实重测唯一入口 `run-acceptance.sh --candidate SHA --run-id ID`（overlay 三身份、绑定聚合、单文件重测 sidecar） |
-| `replay/` `replay-current/` | 第二类（未完成，不入本轮成功归档，资料保留） |
+| `replay-current/` | 第二类 R20：可读流程、17个闭合兼容模块、真实 canonical 运行及 `DELIVERY-SUFFIX.md`；469前缀/54后缀分记 |
+| `replay-sha256/` | 第二类历史 union canonical 成功场景、SHA256 全域借入不兼容反例；源码归档 `b9494608` |
+| `replay/` | 早期 kernel 层材料，不能代替上述完整门链 |
 | `MANIFEST.md` | 版本绑定、真实结果索引、不证明范围 |
 | `results/` | 本地运行产物（不入源码归档；`.gitignore` 排除） |
 
@@ -140,12 +142,14 @@ CCV_MOCK_CANDIDATE=<候选SHA> bash candidate-validation/run-acceptance.sh \
 python3 fuzz/run-transfer.py --only <文件> …             # 单文件重测（绝对 --output）
 python3 candidate-validation/transfer_retest_sidecar.py … # 显式 sidecar 合并
 bash fuzz/run-normal.sh <id> 1200                        # N0 历史/c7 复现
-bash replay/replay_kernel.sh <dir> <top> <rid> 4         # 第二类 kernel 回放（未完成类）
+bash replay/replay_kernel.sh <dir> <top> <rid> 4         # 仅早期 kernel 层工具
+# 两条完整固定剧本：replay-current/README.md 与 replay-sha256/README.md
+# 续接已有已验证R20只用 DELIVERY-SUFFIX.md；不得重enter或把后缀改贴成整轮源码。
 ```
 
 ## 源码归档说明
 
-本轮只归档第一类必要源（`fuzz/`、`candidate-validation/`、`ccv-env.sh`、本 README、
-`MANIFEST.md`、`.gitignore`），不含 results/captures/cache/日志/bin/db/私有 auth；
-`replay/`、`replay-current/` 为未完成第二类，不入成功包但资料保留（见 git status 未跟踪）。
-归档提交为本仓本地 commit，未 push；外部仓路径均为本机只读引用，非上游已发布。
+第一类归档仅含必要源（`fuzz/`、`candidate-validation/`、`ccv-env.sh`、本 README、
+`MANIFEST.md`、`.gitignore`），不含 results/captures/cache/日志/bin/db/私有 auth。
+第一类源码归档 `5f950839`；第二类 union/SHA 源码归档 `b9494608`；R20 源码归档版本见其 README 和最终提交记录。
+归档提交均为本仓本地 commit，未 push。R20 实际来源与 overlay 字节保存在本机结果目录，不能由 snapshot 目录名或 Git HEAD 单独推断。
