@@ -32,6 +32,13 @@ def main():
     snapshot = args.snapshot.resolve(strict=True)
     head = subprocess.check_output(["git", "-C", str(snapshot), "rev-parse", "HEAD"], text=True).strip()
     all_materials = sorted({name for unit in plan["units"] for name in unit["files"]})
+    # helper 前推集合：overlay 报告里 same_as_material=false 的保留件，校验用候选版 hash。
+    advanced = {}
+    if args.overlay_report and Path(args.overlay_report).exists():
+        _rep = json.loads(Path(args.overlay_report).read_text())
+        advanced = {row["file"]: row["candidate_sha256"]
+                    for row in _rep.get("retained_current", [])
+                    if not row.get("same_as_material")}
 
     def git(*parts):
         return subprocess.check_output(["git", "-C", str(snapshot), *parts], text=True).strip()
@@ -52,13 +59,13 @@ def main():
         if changed != restored:
             raise ValueError("overlay diff outside restored material set: " +
                              str(sorted(changed ^ restored)))
-        advanced = {row["file"]: row["candidate_sha256"]
-                    for row in report.get("retained_current", [])
-                    if not row.get("same_as_material")}
+        advanced_local = {row["file"]: row["candidate_sha256"]
+                          for row in report.get("retained_current", [])
+                          if not row.get("same_as_material")}
         for name in all_materials:
             material = snapshot / "scripts/checks/tests" / name
             actual = hashlib.sha256(material.read_bytes()).hexdigest()
-            expected = advanced.get(name, plan["source_sha256"][name])
+            expected = advanced_local.get(name, plan["source_sha256"][name])
             if actual != expected:
                 raise ValueError("pinned transfer source changed: " + name)
         return {"mode": "candidate-overlay", "production_commit": production,
@@ -102,7 +109,7 @@ def main():
         for name in unit["files"]:
             path = snapshot / "scripts/checks/tests" / name
             source_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-            if source_hash != plan["source_sha256"][name]:
+            if source_hash != advanced.get(name, plan["source_sha256"][name]):
                 raise ValueError("pinned transfer source changed: " + name)
             command = [sys.executable, str(Path(__file__).with_name("transfer_fixture_entry.py")),
                        "--test", str(path), "--snapshot", str(snapshot),
