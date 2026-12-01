@@ -1,5 +1,10 @@
 // next-language 前缀 continuation 缓存：磁盘 store。语义（冻结）：
 // - 键空间 = cache-space.mjs 的输入命名空间（messages 除外）+ 消息前缀；
+// - 条目按裸真实前缀（messages 原样，含全部宿主元数据）保存：{continuation,
+//   reply}。不拼接 synthetic assistant、不抹元数据归一。完全重复请求
+//   （prefixLen == messages.length）由调用方原样重放 entry.reply；宿主回显+
+//   新输入按最长前缀恢复 continuation（pendingEcho/lastReply 核对回显阶段），
+//   真实 hit 由此产生；
 // - TTL=300000ms 只管空闲条目；到期（含恰边界）不可恢复，restore 拒收且绝不
 //   刷新过期条目 usedAt；
 // - 活跃保护 = 按请求独立租约 `<key>.lease.<requestId>`（内容 {pid,
@@ -46,17 +51,17 @@ export function restore(dir, keySpace, messages, { now = Date.now() } = {}) {
 		try {
 			writeFileSync(path, JSON.stringify(entry), { flag: "w" });
 		} catch { /* touch best-effort */ }
-		return { continuation: entry.continuation, prefixLen: upto, key };
+		return { continuation: entry.continuation, prefixLen: upto, key, reply: entry.reply ?? null };
 	}
 	return null;
 }
 
-export function save(dir, keySpace, messages, continuation, volatileCrossed, { now = Date.now(), emitted } = {}) {
+export function save(dir, keySpace, messages, continuation, volatileCrossed, { now = Date.now(), reply } = {}) {
 	try {
 		mkdirSync(dir, { recursive: true });
-		const keyMessages = emitted === undefined ? messages : [...messages, { role: "assistant", content: emitted }];
-		writeFileSync(entryPath(dir, keyFor(keySpace, keyMessages, keyMessages.length)), JSON.stringify({ savedAt: now, usedAt: now, volatileCrossed, continuation }), { flag: "w" });
-		return keyFor(keySpace, keyMessages, keyMessages.length);
+		const key = keyFor(keySpace, messages, messages.length);
+		writeFileSync(entryPath(dir, key), JSON.stringify({ savedAt: now, usedAt: now, volatileCrossed, continuation, reply: reply ?? null }), { flag: "w" });
+		return key;
 	} catch {
 		return null;
 	}

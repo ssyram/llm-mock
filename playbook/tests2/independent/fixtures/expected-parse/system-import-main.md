@@ -8,12 +8,14 @@
 before import
 ```
 
-```import
+```segment
 path: ./system-import-child.md
 with: {}
 ```
 
-```match system
+```match
+data: system
+cases:
 - contains: local-policy
   pass:
     to: MATCHED
@@ -22,11 +24,8 @@ with: {}
     to: UNMATCHED
 ```
 
-```label
-MATCHED
-```
-
-```internal
+```segment
+$label: MATCHED
 command: node ../programs/branch-observer.mjs
 with:
   file: system-branch.txt
@@ -37,11 +36,8 @@ cases:
       to: DONE
 ```
 
-```label
-UNMATCHED
-```
-
-```internal
+```segment
+$label: UNMATCHED
 command: node ../programs/branch-observer.mjs
 with:
   file: system-branch.txt
@@ -52,10 +48,7 @@ cases:
       to: DONE
 ```
 
-```label
-DONE
-```
-
 ```say
+$label: DONE
 finished
 ```

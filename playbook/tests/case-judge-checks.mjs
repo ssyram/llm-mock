@@ -158,4 +158,3 @@ test("forward jump may cross an end block to a later anchor", () => {
 	]));
 	assert.equal(textBlock(run(steps, [SYS, { role: "user", content: "直达" }])), "跨过 end 的目标分支");
 });
-

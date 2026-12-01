@@ -18,7 +18,7 @@ command: printf left
     to: LOCAL_TARGET
 ```
 
-```aggregator
+```aggregation
 command: node ../programs/aggregate-results.mjs
 cases:
   - otherwise: true
@@ -26,18 +26,12 @@ cases:
       to: AGG_TARGET
 ```
 
-```label
-LOCAL_TARGET
-```
-
 ```say
+$label: LOCAL_TARGET
 illegal local branch
 ```
 
-```label
-AGG_TARGET
-```
-
 ```say
+$label: AGG_TARGET
 aggregate branch
 ```

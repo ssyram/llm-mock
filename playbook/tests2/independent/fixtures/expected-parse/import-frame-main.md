@@ -8,13 +8,13 @@ vars:
 - exact: begin
 ```
 
-```import
+```segment
 path: ./import-frame-child.md
 with:
   token: first
 ```
 
-```import
+```segment
 path: ./import-frame-child.md
 with:
   token: second

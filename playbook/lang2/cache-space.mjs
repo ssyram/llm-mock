@@ -9,15 +9,22 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
-const PROGRAM_KINDS = new Set(["segment", "aggregator"]);
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
+
+export function programCommandsOf(unit) {
+	const commands = [];
+	for (const node of unit.nodes) {
+		if (node.kind === "segment" && node.form === "command") commands.push(node.command);
+		if (node.kind === "rv" && node.aggregation) commands.push(node.aggregation.command);
+	}
+	return commands;
+}
 
 export function scriptVersionsOf(units, depsEnv = process.env.PLAYBOOK2_DEPS) {
 	const versions = {};
 	for (const unit of units) {
-		for (const block of unit.blocks) {
-			if (!PROGRAM_KINDS.has(block.kind)) continue;
-			for (const raw of String(block.command).split(/\s+/)) {
+		for (const command of programCommandsOf(unit)) {
+			for (const raw of String(command).split(/\s+/)) {
 				const token = raw.replace(/^["']|["']$/g, "");
 				if (!token || token.includes("://")) continue;
 				const candidate = resolve(unit.path, "..", token);

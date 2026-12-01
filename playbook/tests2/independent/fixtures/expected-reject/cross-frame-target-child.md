@@ -1,6 +1,8 @@
 # Imported function cannot jump to its caller
 
-```match system
+```match
+data: system
+cases:
 - otherwise: true
   pass:
     to: CALLER_ONLY

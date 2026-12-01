@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
-const input = JSON.parse(readFileSync(0, "utf8"));
-const remaining = Number(input.with.remaining);
+const envelope = JSON.parse(readFileSync(0, "utf8"));
+const remaining = Number(envelope.with.remaining);
 if (!Number.isInteger(remaining) || remaining < 0) {
   process.stderr.write("remaining must be a non-negative integer");
   process.exit(2);

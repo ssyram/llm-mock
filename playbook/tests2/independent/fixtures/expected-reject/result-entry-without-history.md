@@ -14,11 +14,8 @@ batch
 command: printf value
 ```
 
-```label
-RESULTS
-```
-
 ```toolResult
+$label: RESULTS
 - otherwise: true
 ```
 

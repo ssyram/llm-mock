@@ -3,22 +3,18 @@
 本项目是 mock-with-pi 仓的根级剧本项目，包含两代能力：
 
 - **v1（本 README 主体）**：Markdown 剧本 mock（原 `scripts/mock-scripts/markdown-playbook/`，已整体迁入；旧路径仅余薄 wrapper `mock.mjs` 供既有挂载命令兼容）。
-- **简化目标语言（开发中）**：见 `docs/next-language/`；函数体只有 RV、User、Segment 三种管理单元，label 为属性。它尚未发布，不能用当前工作树旧版运行结果宣称完成。
-- **CCA 集成适配**：`integrations/cca/{oc,latency}/`（外部 CCA 产品全部显式
-  `--home`/env 输入，见该目录 README；私有证据不入库）。
+- **三单元语言**：`mock2.mjs`；函数体只有 RV、User、Segment 三种管理单元，label 为属性。见 [语法](docs/next-language/language.md)。
+- **CCA 原生 OC 实验**：见 [`integrations/cca/moc18a/`](integrations/cca/moc18a/README.md)，依赖外部本机环境。
+- **既有 CCA 集成适配**：见 [`integrations/cca/`](integrations/cca/README.md)，保留 OC 与 latency 实验及其外部依赖边界。
+- **CCV 验收与重放归档**：见 [`integrations/ccv/`](integrations/ccv/README.md)，历史证据和冻结引擎绑定不因本次合并改变。
 
 运行产物写 `target/test-artifacts/`（gitignored）。项目教训见 `LEARNINGS.md`。
 
-## 当前运行版与简化目标
+## 三单元运行入口
 
-当前已部署 `mock2.mjs` 是此前统一 internal/segment 的版本。正在开发的目标为
-`ManagementUnit := RVUnit | UserBlock | SegmentBlock`：User 不是 Validation；
-Segment 与 Aggregation 格式相同但执行语义不同；阅读指针真实消费历史，外接
-程序不能控制执行栈或 PC。主语法见 `docs/next-language/language.md`，完整
-边界与数据流见同目录 `runtime.md` 和 `external-program-protocol.md`。
-
-下面命令是现有运行版的入口，不代表简化目标已经实现。历史变更与实测见
-`docs/next-language/subplans/`；本文后半仍是 v1，不反改 v1 历史接口。
+`ManagementUnit := RVUnit | UserBlock | SegmentBlock`。User 不属于 Validation；
+Aggregation 是 RV 的验证处理者，不是第四种管理单元。执行与外接数据流见
+[`docs/next-language/overview.md`](docs/next-language/overview.md)。本文后半仍说明 v1。
 
 ## 本地完整测试入口
 

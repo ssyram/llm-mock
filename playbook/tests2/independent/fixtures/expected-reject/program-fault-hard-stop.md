@@ -4,7 +4,7 @@
 - any: true
 ```
 
-```internal
+```segment
 command: node ../programs/fault-program.mjs
 cases:
   - otherwise: true
@@ -12,10 +12,7 @@ cases:
       to: ILLEGAL_FALLTHROUGH
 ```
 
-```label
-ILLEGAL_FALLTHROUGH
-```
-
 ```call bash
+$label: ILLEGAL_FALLTHROUGH
 command: printf side-effect > must-not-exist.txt
 ```

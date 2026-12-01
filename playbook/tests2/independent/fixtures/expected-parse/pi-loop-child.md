@@ -6,7 +6,7 @@ vars:
 ---
 # Fresh imported frame; one real host tool call per iteration
 
-```internal
+```segment
 command: node ../programs/frame-observer.mjs
 with:
   token: "{{ params.token }}"

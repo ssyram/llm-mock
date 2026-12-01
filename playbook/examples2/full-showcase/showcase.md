@@ -3,15 +3,16 @@ vars:
   count: 0
   reading: pending
 ---
-# Full showcase: 小型 fuzz 修复演练
+# Full showcase：小型修复演练
 
-标题和说明只是人类可读文档，不会发送给宿主。第一批两个调用属于同一个 Response；第一个省略预测，第二个由 judge 验证，aggregator 等两个真实回执齐全后才裁决。
+标题和说明只是人类可读文档。第一批两个调用属于同一条 Response；第二个由 judge 验证，aggregation 等两个真实回执齐全后才裁决。
 
 ```user
 - exact: "1"
 ```
 
-```assistant
+```say
+$label: prepare
 Full showcase / 本地 fuzz 修复演练：准备基线和一个有缺陷的样本。当前宿主名在启动器中显示。两个工具调用属于同一批，宿主自行决定执行顺序。
 ```
 
@@ -27,21 +28,16 @@ command: "printf 'sample=buggy\\n' | tee sample.txt"
 - judge: node programs/sample-judge.mjs
 ```
 
-```aggregator
+```aggregation
 command: node programs/aggregate.mjs
 cases:
   - exact: complete
-    pass:
-      to: rounds
 ```
 
-```label
-rounds
-```
+每轮文件调用创建独立函数帧；外部 counter 只根据传入局部值算下一值。
 
-每次 import 都创建独立函数帧；每轮在宿主落下一条不同的 trace，外接 counter 只根据当前 vars 算下一值。
-
-```import
+```segment
+$label: rounds
 path: functions/round.md
 with:
   index: "{{ vars.count }}"
@@ -61,9 +57,8 @@ cases:
   - exact: done
 ```
 
-空 say 明确开启新的一批。接下来的纯条件跳过普通 segment，随后另一个 segment 真正执行阅读与续行。
-
 ```say
+$label: boundary
 ```
 
 ```call bash
@@ -71,24 +66,7 @@ command: "printf 'batch=separated\\n' > boundary.txt"
 ```
 
 ```segment
-command: node programs/skip.mjs
-cases:
-  - exact: skip
-    pass:
-      to: read-segment
-```
-
-```segment
-command: node programs/skipped-segment.mjs
-cases:
-  - otherwise: true
-```
-
-```label
-read-segment
-```
-
-```segment
+$label: read
 command: node programs/read-segment.mjs
 with:
   shell: bash
@@ -98,17 +76,12 @@ cases:
   - exact: read-ok
 ```
 
-```segment
-command: node programs/check-reader.mjs
-cases:
-  - exact: reader-ok
-```
-
 ```say
 读取片段结果：{{ vars.reading }}。请输入 2 修复并验证，或输入 3 保留失败并结束；也可用自然语言要求修复。
 ```
 
 ```user
+$label: choose
 - exact: "2"
   pass:
     to: fix
@@ -123,11 +96,8 @@ cases:
     to: keep
 ```
 
-```label
-fix
-```
-
 ```say
+$label: fix
 选择修复：修复样本并记录 FIXED，然后读取全部产物并验证。
 ```
 
@@ -135,15 +105,14 @@ fix
 command: "printf 'sample=FIXED\\n' > sample.txt; printf 'status=FIXED\\n' > status.txt"
 ```
 
-```goto
-to: verify
-```
-
-```label
-keep
+```toolResult
+- otherwise: true
+  pass:
+    to: verify
 ```
 
 ```say
+$label: keep
 选择保留失败：记录 KEPT，然后读取全部产物并验证。
 ```
 
@@ -151,15 +120,14 @@ keep
 command: "printf 'status=KEPT\\n' > status.txt"
 ```
 
-```goto
-to: verify
-```
-
-```label
-verify
+```toolResult
+- otherwise: true
+  pass:
+    to: verify
 ```
 
 ```say
+$label: verify
 ```
 
 ```call bash
@@ -172,7 +140,4 @@ command: cat baseline.txt sample.txt trace.txt boundary.txt status.txt
 
 ```assistant
 演练完成。请查看当前工作目录的 baseline.txt、sample.txt、trace.txt、boundary.txt 和 status.txt；工具回执已经过外接验证。
-```
-
-```end
 ```

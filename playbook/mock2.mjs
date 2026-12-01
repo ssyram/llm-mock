@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // next-language 挂载入口：与 v1 mock.mjs 同契约（stdin 统一 JSON → stdout
-// AssistantMessage / {"error":{...}}）。文件即函数；Response 原子；前缀
-// continuation 缓存（--no-cache / PLAYBOOK2_CACHE=0 关闭）。
-import { readFileSync, statSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+// AssistantMessage / {"error":{...}}）。文件即函数；管理单元只有
+// RV/User/Segment；前缀 continuation 缓存（--no-cache / PLAYBOOK2_CACHE=0）。
+// 每请求把完整输入原样写一次只读 transcript 文件供外接 command 共用。
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as cache from "./lang2/cache.mjs";
 import { continuationOf, freshSession, handleRequest, restoreSession } from "./lang2/interp.mjs";
@@ -41,8 +43,6 @@ if (observationPath) {
 
 if (!playbooks.length) { process.stderr.write(`mock2: 至少一个 --playbook\n${usage}\n`); process.exit(1); }
 
-const requestId = () => randomUUID();
-
 const configError = (message) => {
 	process.stdout.write(JSON.stringify({ error: { status: 422, code: "playbook_invalid", message } }));
 	process.exit(0);
@@ -51,14 +51,20 @@ const configError = (message) => {
 const unitCache = new Map();
 const opts = {
 	judgeTimeoutMs,
+	timeoutMs: judgeTimeoutMs,
 	loadUnit: (path) => loadUnit(path, unitCache),
 	cwdOf: (unit) => dirname(unit.path),
-	evalContext: (unit, input, visibleCount) => ({
-		playbookPath: unit.path, judgeCwd: dirname(unit.path), judgeTimeoutMs,
-		messages: input?.request?.context?.messages ?? [], index: visibleCount - 1,
-	}),
-	systemText: (input, visibleCount) => systemTextOf(input, (input?.request?.context?.messages ?? []).slice(0, visibleCount)),
-	compactionSubject: (input, visibleCount) => compactionSubjectOf(input, (input?.request?.context?.messages ?? []).slice(0, visibleCount)),
+	systemText: (input, messages) => systemTextOf(input, messages),
+	compactionSubject: (input, messages) => compactionSubjectOf(input, messages),
+	transcriptPath: null,
+	ensureTranscript() {
+		if (this.transcriptPath) return this.transcriptPath;
+		const dir = this.transcriptDir ?? mkdtempSync(join(tmpdir(), "pb2-transcript-"));
+		this.transcriptDir = dir;
+		this.transcriptPath = join(dir, `transcript-${this.requestId}.json`);
+		writeFileSync(this.transcriptPath, this.transcriptSource);
+		return this.transcriptPath;
+	},
 };
 
 const rootPaths = playbooks.map((p) => resolve(process.cwd(), p));
@@ -76,62 +82,97 @@ try {
 }
 
 if (compileOnly) {
-	process.stdout.write(JSON.stringify({ ok: true, roots: rootPaths.map((path) => ({ path, blocks: unitCache.get(path).blocks.length, labels: Object.keys(unitCache.get(path).labels) })) }));
+	const summary = rootPaths.map((path) => {
+		const unit = unitCache.get(path);
+		return { path, nodes: unit.nodes.map((node) => node.kind), labels: Object.keys(unit.labels), matches: unit.matches.map((m) => m.data) };
+	});
+	process.stdout.write(JSON.stringify({ ok: true, roots: summary }));
 	process.exit(0);
 }
 
 let input;
 try {
-	input = JSON.parse(readFileSync(0, "utf8"));
+	input = JSON.parse(await readStdinAll());
 } catch (error) {
 	process.stderr.write(`mock2: cannot parse stdin JSON: ${error}\n`);
 	process.exit(1);
+}
+
+async function readStdinAll() {
+	const chunks = [];
+	for await (const chunk of process.stdin) chunks.push(Buffer.from(chunk));
+	return Buffer.concat(chunks).toString("utf8");
+}
+
+const requestId = randomUUID();
+opts.requestId = requestId;
+opts.transcriptSource = JSON.stringify(input);
+let ownTempDir = false;
+if (cacheOn) {
+	try {
+		mkdirSync(cacheDir, { recursive: true });
+		opts.transcriptDir = join(cacheDir, "transcripts");
+		mkdirSync(opts.transcriptDir, { recursive: true });
+	} catch { /* 回落 tmpdir */ }
+}
+if (!opts.transcriptDir) {
+	opts.transcriptDir = mkdtempSync(join(tmpdir(), "pb2-transcript-"));
+	ownTempDir = true;
 }
 
 const rootUnits = new Map(rootPaths.map((path) => [path, unitCache.get(path)]));
 const messages = input?.request?.context?.messages ?? [];
 const keySpace = keySpaceOf([...unitCache.values()], input);
 
+const hashesFresh = (continuation) => {
+	if (!continuation?.unitHashes) return false;
+	for (const [path, hash] of Object.entries(continuation.unitHashes)) {
+		try {
+			if (opts.loadUnit(path).hash !== hash) return false;
+		} catch { return false; }
+	}
+	return true;
+};
+
 let session = null;
 let leasedKey = null;
 if (cacheOn) {
 	const hit = cache.restore(cacheDir, keySpace, messages);
-	if (hit) {
-		let fresh = true;
-		for (const [path, hash] of Object.entries(hit.continuation.unitHashes ?? {})) {
-			try {
-				if (opts.loadUnit(path).hash !== hash) { fresh = false; break; }
-			} catch { fresh = false; break; }
+	if (hit && hashesFresh(hit.continuation)) {
+		if (hit.prefixLen === messages.length && hit.reply) {
+			process.stdout.write(JSON.stringify(hit.reply));
+			process.exit(0);
 		}
-		if (fresh) {
-			const units = new Map(rootUnits);
-			for (const path of hit.continuation.unitPaths ?? []) {
-				if (!units.has(path)) units.set(path, opts.loadUnit(path));
-			}
-			session = restoreSession(hit.continuation, units, opts);
-			leasedKey = hit.key;
+		const units = new Map(rootUnits);
+		for (const path of hit.continuation.unitPaths ?? []) {
+			if (!units.has(path)) units.set(path, opts.loadUnit(path));
 		}
+		session = restoreSession(hit.continuation, units, opts);
+		leasedKey = hit.key;
 	}
 }
 if (!session) session = freshSession(rootUnits, opts);
 
-const lease = cacheOn && leasedKey ? cache.acquire(cacheDir, leasedKey, { requestId: requestId() }) : null;
-let outcome;
+const lease = cacheOn && leasedKey ? cache.acquire(cacheDir, leasedKey, { requestId }) : null;
 try {
-	outcome = handleRequest(session, input);
+	const outcome = handleRequest(session, input);
 	if (outcome.error) {
 		process.stderr.write(`mock2: ${outcome.error.code}: ${outcome.error.message}\n`);
 		process.stdout.write(JSON.stringify({ error: outcome.error }));
 		process.exitCode = 0;
-		outcome = null;
-	}
-	if (outcome) {
+	} else {
 		if (cacheOn) {
-			cache.save(cacheDir, keySpace, messages, continuationOf(session), session.executedVolatile.length > 0, { emitted: outcome.reply?.content });
+			cache.save(cacheDir, keySpace, messages, continuationOf(session), session.executedVolatile.length > 0, { reply: outcome.reply });
 			cache.scheduleCleanup(cacheDir);
 		}
 		process.stdout.write(JSON.stringify(outcome.reply));
 	}
 } finally {
-	if (cacheOn) cache.release(lease);
+	if (lease) cache.release(lease);
+	if (opts.transcriptPath) {
+		try { rmSync(opts.transcriptPath, { force: true }); } catch { /* best-effort */ }
+	}
+	if (ownTempDir && opts.transcriptDir) {
+		try { rmSync(opts.transcriptDir, { recursive: true, force: true }); } catch { /* best-effort */ }
+	}
 }

@@ -16,11 +16,8 @@ cases:
   - otherwise: true
 ```
 
-```label
-BATCH
-```
-
 ```say
+$label: BATCH
 batch
 ```
 
@@ -40,7 +37,7 @@ command: printf right
 - otherwise: true
 ```
 
-```aggregator
+```aggregation
 command: node ../programs/aggregate-results.mjs
 cases:
   - exact: complete
@@ -48,10 +45,7 @@ cases:
       to: COMPLETE
 ```
 
-```label
-COMPLETE
-```
-
 ```say
+$label: COMPLETE
 finished
 ```

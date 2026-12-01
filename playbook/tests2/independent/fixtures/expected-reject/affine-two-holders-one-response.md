@@ -28,10 +28,7 @@ command: printf right
     to: COMPLETE
 ```
 
-```label
-COMPLETE
-```
-
 ```say
+$label: COMPLETE
 must not compile
 ```

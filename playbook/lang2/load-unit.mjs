@@ -1,5 +1,5 @@
-// next-language 装载器：文件 → unit（front matter + 块 + Response 分组 + 编译
-// 检查）。按绝对路径缓存；import 按"相对所属文件"解析。
+// next-language 装载器：文件 → unit（front matter + 三种管理单元 + matches +
+// 编译检查）。按绝对路径缓存；文件调用的 path 相对所属文件解析。
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -7,7 +7,7 @@ import { compileChecks } from "./compile-checks.mjs";
 import { PlaybookError } from "../parse-yaml.mjs";
 import { parseBlocks } from "./parse-blocks.mjs";
 import { parseFront } from "./parse-front.mjs";
-import { groupResponses } from "./parse-response.mjs";
+import { buildNodes } from "./build-nodes.mjs";
 
 const loading = new Set();
 
@@ -17,23 +17,22 @@ export function loadUnit(absPath, cache = new Map()) {
 	const text = readFileSync(absPath, "utf8");
 	const { params, vars, body } = parseFront(text);
 	const blocks = parseBlocks(body);
-	const { groups, labels, groupOf } = groupResponses(blocks, absPath);
+	const { nodes, matches, labels } = buildNodes(blocks, absPath);
 	const unit = {
 		path: absPath, source: absPath, hash: createHash("sha256").update(text).digest("hex"),
-		params, vars, blocks, groups, labels, groupOf,
-		front: { params, vars },
+		params, vars, nodes, matches, labels, front: { params, vars },
 	};
 	compileChecks(unit);
 	cache.set(absPath, unit);
 	if (loading.has(absPath)) return unit;
 	loading.add(absPath);
 	try {
-		for (const block of unit.blocks) {
-			if (block.kind !== "import") continue;
-			const target = loadUnit(resolve(absPath, "..", block.path), cache);
-			for (const key of Object.keys(block.with)) {
+		for (const node of unit.nodes) {
+			if (node.kind !== "segment" || node.form !== "file") continue;
+			const target = loadUnit(resolve(absPath, "..", node.path), cache);
+			for (const key of Object.keys(node.with)) {
 				if (!Object.prototype.hasOwnProperty.call(target.params, key)) {
-					throw new PlaybookError(`import with 键 ${key} 不是 ${target.path} 的形参（import #${block.index}）`, 0, absPath);
+					throw new PlaybookError(`with 键 ${key} 不是 ${target.path} 的形参（segment @${node.openIndex}）`, 0, absPath);
 				}
 			}
 		}
@@ -51,7 +50,7 @@ export function bindFrame(unit, withValues) {
 	const params = { ...unit.params };
 	for (const [key, value] of Object.entries(withValues ?? {})) {
 		if (!Object.prototype.hasOwnProperty.call(unit.params, key)) {
-			const error = new Error(`import with 键 ${key} 不是 ${unit.path} 的形参`);
+			const error = new Error(`with 键 ${key} 不是 ${unit.path} 的形参`);
 			error.code = "playbook_invalid";
 			throw error;
 		}

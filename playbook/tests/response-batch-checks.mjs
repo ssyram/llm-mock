@@ -144,4 +144,3 @@ test("aggregator: no-match and program fault are distinct hard stops with no fal
 	assert.match(fault.error.message, /injected program failure/);
 	assert.equal(fault.reply, undefined, "program fault must not fall back to any scripted reply or tool call");
 });
-

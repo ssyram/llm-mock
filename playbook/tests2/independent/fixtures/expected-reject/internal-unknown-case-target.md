@@ -4,7 +4,7 @@
 - any: true
 ```
 
-```internal
+```segment
 command: node -e "process.stdout.write(JSON.stringify({result:'done'}))"
 cases:
   - exact: done

@@ -4,7 +4,7 @@
 - exact: begin
 ```
 
-```import
+```segment
 path: ../expected-parse/import-frame-child.md
 with:
   unknown: value

@@ -4,7 +4,9 @@ vars:
 ---
 # Representative local Pi flow
 
-```match system
+```match
+data: system
+cases:
 - contains: local-contract
 ```
 
@@ -24,17 +26,14 @@ command: printf alpha > alpha.txt
 command: printf beta > beta.txt
 ```
 
-```label
-LOOP
-```
-
-```import
+```segment
+$label: LOOP
 path: ./pi-loop-child.md
 with:
   token: "{{ vars.loopCount }}"
 ```
 
-```internal
+```segment
 command: node ../programs/counter-program.mjs
 with:
   count: "{{ vars.loopCount }}"
@@ -69,7 +68,7 @@ command: test -f alpha.txt && test -f beta.txt && test "$(wc -l < loop-tools.txt
 - contains: verified
 ```
 
-```aggregator
+```aggregation
 command: node ../programs/aggregate-results.mjs
 cases:
   - exact: complete

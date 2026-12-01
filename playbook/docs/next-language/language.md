@@ -1,6 +1,6 @@
 # 作者语法：只写三个管理单元
 
-状态：用户批准的简化目标，开发中，尚未发布。可运行版本和实验状态见 [总览](overview.md)。
+适用于 `mock2.mjs`。运行与验证范围见 [总览](overview.md)。
 
 ```text
 ManagementUnit := RVUnit | UserBlock | SegmentBlock

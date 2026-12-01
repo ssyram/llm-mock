@@ -33,7 +33,7 @@ test('one affine holder may route to different result labels', () => {
   const dir = workspace();
   const path = fixture(dir, 'affine.md', [block('user', '- any: true'), block('call bash', 'command: printf ok'),
     block('toolResult', '- contains: ok', '  pass:', '    to: YES', '- otherwise: true', '  pass:', '    to: NO'),
-    block('label', 'YES'), block('say', 'yes'), block('end'), block('label', 'NO'), block('say', 'no')]);
+    block('say', '$label: YES', 'yes'), block('say', '$label: NO', 'no')]);
   assert.equal(compile(path).accepted, true);
   for (const [result, expected] of [['ok', 'yes'], ['bad', 'no']]) {
     const messages = [user('go')];
@@ -44,23 +44,24 @@ test('one affine holder may route to different result labels', () => {
   }
 });
 
-test('imported end returns to caller and does not run the remaining child blocks', () => {
+test('file-call child EOF returns to caller and caller continues', () => {
   const dir = workspace();
-  fixture(dir, 'child.md', [block('say', 'child'), block('end'), block('say', 'unreachable')]);
-  const main = fixture(dir, 'main.md', [block('user', '- any: true'), block('import', 'path: child.md'), block('say', 'returned')]);
+  fixture(dir, 'child.md', [block('say', 'child')]);
+  const main = fixture(dir, 'main.md', [block('user', '- any: true'), block('segment', 'path: child.md'), block('say', 'returned')]);
   const messages = [user('go')];
   const reply = invoke(dir, [main], messages);
   assert.equal(say(reply), 'child');
-  messages.push({ role: 'assistant', content: reply.content });
+  messages.push({ role: 'assistant', content: reply.content }, user('again'));
   assert.equal(say(invoke(dir, [main], messages)), 'returned');
 });
 
 test('multiple roots select the matching system, while judge faults never fall through', () => {
   const dir = workspace();
-  const first = fixture(dir, 'first.md', [block('match system', '- contains: wrong'), block('user', '- any: true'), block('say', 'wrong')]);
-  const second = fixture(dir, 'second.md', [block('match system', '- contains: right'), block('user', '- any: true'), block('say', 'selected')]);
+  const match = data => block('match', `data: ${data}`, 'cases:', '  - contains: wrong');
+  const first = fixture(dir, 'first.md', [match('system'), block('user', '- any: true'), block('say', 'wrong')]);
+  const second = fixture(dir, 'second.md', [block('match', 'data: system', 'cases:', '  - contains: right'), block('user', '- any: true'), block('say', 'selected')]);
   assert.equal(say(invoke(dir, [first, second], [user('go')], false, { system: 'right' })), 'selected');
-  const fault = fixture(dir, 'fault.md', [block('match system', '- judge: exit 3'), block('user', '- any: true'), block('say', 'wrong')]);
+  const fault = fixture(dir, 'fault.md', [block('match', 'data: system', 'cases:', '  - judge: exit 3'), block('user', '- any: true'), block('say', 'wrong')]);
   assert.equal(invoke(dir, [fault, second], [user('go')], false, { system: 'right' }).error.code, 'playbook_judge_error');
   const crash = fixture(dir, 'crash.md', [block('user', '- any: true'), block('segment', 'command: exit 3', 'cases:', '  - otherwise: true'), block('say', 'wrong')]);
   assert.equal(invoke(dir, [crash, second], [user('go')], false, { system: 'right' }).error.code, 'playbook_program_error');
@@ -70,7 +71,7 @@ test('forked hot continuations equal their cold branches', () => {
   const dir = workspace();
   const path = fixture(dir, 'fork.md', [block('user', '- exact: begin'), block('say', 'choose'),
     block('user', '- exact: a', '  pass:', '    to: A', '- exact: b', '  pass:', '    to: B'),
-    block('label', 'A'), block('say', 'branch-a'), block('end'), block('label', 'B'), block('say', 'branch-b')]);
+    block('say', '$label: A', 'branch-a'), block('say', '$label: B', 'branch-b')]);
   const initial = [user('begin')];
   const prompt = invoke(dir, [path], initial, true);
   const prefix = [...initial, { role: 'assistant', content: prompt.content }];
@@ -85,19 +86,25 @@ test('forked hot continuations equal their cold branches', () => {
 
 test('compaction marker cannot recreate an absent entry user', () => {
   const dir = workspace();
-  const path = fixture(dir, 'compact.md', [block('match compaction', '- otherwise: true'), block('user', '- exact: start'), block('say', 'first'), block('user', '- exact: next'), block('say', 'finished')]);
+  const path = fixture(dir, 'compact.md', [block('match', 'data: compaction', 'cases:', '  - otherwise: true'), block('user', '- exact: start'), block('say', 'first'), block('user', '- exact: next'), block('say', 'finished')]);
   assert.equal(invoke(dir, [path], [user('next')], false, { compaction: 'lost-prefix' }).error.code, 'playbook_mismatch');
 });
 
+test('root user matches the startup input directly without an extra round', () => {
+  const dir = workspace();
+  const path = fixture(dir, 'root-entry.md', [block('user', '- exact: launch'), block('say', 'ack')]);
+  const reply = invoke(dir, [path], [user('launch')]);
+  assert.equal(say(reply), 'ack');
+});
+
 for (const [kind, prefix, bad] of [
-  ['goto', [], block('goto', 'to: MISSING')],
   ['user', [], block('user', '- any: true', '  pass:', '    to: MISSING')],
-  ['match system', [], block('match system', '- otherwise: true', '  pass:', '    to: MISSING')],
-  ['match compaction', [], block('match compaction', '- otherwise: true', '  pass:', '    to: MISSING')],
+  ['match system', [], block('match', 'data: system', 'cases:', '  - otherwise: true', '    pass:', '      to: MISSING')],
+  ['match compaction', [], block('match', 'data: compaction', 'cases:', '  - otherwise: true', '    pass:', '      to: MISSING')],
   ['toolResult', [block('user', '- any: true'), block('call bash', 'command: echo ok')], block('toolResult', '- otherwise: true', '  pass:', '    to: MISSING')],
   ['internal', [block('user', '- any: true')], block('internal', 'command: echo ok', 'cases:', '  - otherwise: true', '    pass:', '      to: MISSING')],
   ['segment', [block('user', '- any: true')], block('segment', 'command: echo ok', 'cases:', '  - otherwise: true', '    pass:', '      to: MISSING')],
-  ['aggregator', [block('user', '- any: true'), block('call bash', 'command: echo ok')], block('aggregator', 'command: echo ok', 'cases:', '  - otherwise: true', '    pass:', '      to: MISSING')]
+  ['aggregation', [block('user', '- any: true'), block('call bash', 'command: echo ok')], block('aggregation', 'command: echo ok', 'cases:', '  - otherwise: true', '    pass:', '      to: MISSING')]
 ]) {
   test(`compile validates ${kind} targets`, () => {
     const dir = workspace();
@@ -108,3 +115,13 @@ for (const [kind, prefix, bad] of [
     assert.match(result.error.message, /MISSING/);
   });
 }
+
+test('compile rejects goto and standalone label blocks as unknown fences', () => {
+  const dir = workspace();
+  const gotopath = fixture(dir, 'goto.md', [block('user', '- any: true'), block('goto', 'to: x')]);
+  const got = compile(gotopath);
+  assert.equal(got.accepted, false);
+  assert.match(got.error.message, /unknown fence/);
+  const labelPath = fixture(dir, 'label.md', [block('label', 'x')]);
+  assert.equal(compile(labelPath).accepted, false);
+});

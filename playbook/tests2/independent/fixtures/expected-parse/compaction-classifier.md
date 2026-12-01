@@ -4,7 +4,9 @@
 - any: true
 ```
 
-```match compaction
+```match
+data: compaction
+cases:
 - judge: node ../programs/compaction-classifier.mjs
   pass:
     to: CLASSIFIED
@@ -13,11 +15,8 @@
     to: ORDINARY
 ```
 
-```label
-CLASSIFIED
-```
-
-```internal
+```segment
+$label: CLASSIFIED
 command: node ../programs/branch-observer.mjs
 with:
   file: compaction-branch.txt
@@ -28,11 +27,8 @@ cases:
       to: DONE
 ```
 
-```label
-ORDINARY
-```
-
-```internal
+```segment
+$label: ORDINARY
 command: node ../programs/branch-observer.mjs
 with:
   file: compaction-branch.txt
@@ -43,10 +39,7 @@ cases:
       to: DONE
 ```
 
-```label
-DONE
-```
-
 ```say
+$label: DONE
 finished
 ```

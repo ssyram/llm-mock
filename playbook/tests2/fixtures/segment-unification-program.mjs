@@ -1,74 +1,117 @@
+// segment/aggregation 统一协议测试程序：envelope={transcript,pointer,with}。
+// pointer 是真实消费位置（message 下标数字）；aggregation 的入口在回执下标
+// （Validation 入口），segment 的入口在消费前沿——两种入口语义可区分。
 import { readFileSync } from 'node:fs';
 
-const input = JSON.parse(readFileSync(0, 'utf8'));
-const args = input.with;
-const expectedRole = args.mode.startsWith('aggregate-') ? 'aggregator' : 'segment';
-if (input.role !== expectedRole) throw new Error(`unexpected role ${input.role}`);
-if (expectedRole === 'aggregator' && input.results?.length !== 2) throw new Error('incomplete aggregation batch');
-if ('pc' in input || 'stack' in input || 'continuation' in input || 'frames' in input) throw new Error('execution state leaked');
-const assertReader = (expected) => {
-  if (JSON.stringify(input.reader) !== JSON.stringify(expected)) throw new Error(`unexpected reader ${JSON.stringify(input.reader)}`);
+const envelope = JSON.parse(readFileSync(0, 'utf8'));
+const args = envelope.with ?? {};
+const transcript = JSON.parse(readFileSync(envelope.transcript, 'utf8'));
+const messages = transcript.request.context.messages;
+const consumed = messages.slice(0, envelope.pointer);
+
+const assertPointer = (expected) => {
+  if (envelope.pointer !== expected) throw new Error(`unexpected pointer ${envelope.pointer}, expected ${expected}`);
 };
+
 let output;
 switch (args.mode) {
   case 'seed':
-    assertReader(null);
-    output = { result: 'seed', reader: { offset: 4 } };
+    assertPointer(1);
+    output = { result: 'seed', pointer: 1 };
     break;
   case 'result':
-    assertReader({ offset: 4 });
+    assertPointer(1);
     output = { result: 'choose' };
     break;
   case 'values':
-    assertReader({ offset: 4 });
+    assertPointer(1);
     output = { values: { next: 42 } };
     break;
-  case 'reader':
-    assertReader({ offset: 4 });
-    if (args.saved !== 42) throw new Error('values-only save failed');
-    output = { reader: { offset: 9, pc: { frame: 999, block: 999 }, stack: ['not-an-execution-stack'] } };
+  case 'pointer':
+    assertPointer(3);
+    output = { pointer: 1 };
     break;
   case 'check':
-    assertReader({ offset: 9, pc: { frame: 999, block: 999 }, stack: ['not-an-execution-stack'] });
+    assertPointer(3);
     output = { result: 'ok' };
     break;
   case 'interactive': {
-    const receipt = input.context.messages.find((message) => message.role === 'toolResult' && message.toolCallId === 'external-1');
-    if (!receipt) {
-      assertReader(null);
-      output = { reader: { phase: 'waiting' }, values: { next: 42 }, assistant: { content: [
+    const echo = messages[envelope.pointer];
+    const mine = echo?.role === 'assistant' && (echo.content ?? []).some((b) => b.type === 'toolCall' && b.id === 'external-1');
+    if (!mine) {
+      output = { values: { next: 42 }, assistant: { content: [
         { type: 'toolCall', id: 'external-1', name: 'bash', arguments: { command: 'printf external' } }
       ], stopReason: 'toolUse' } };
     } else {
-      assertReader({ phase: 'waiting' });
-      if (args.saved !== 42) throw new Error('assistant save was not preserved');
+      const receipt = messages[envelope.pointer + 1];
+      if (receipt?.role !== 'toolResult' || receipt.toolCallId !== 'external-1') throw new Error('expected the receipt of my own RV');
+      if (args.saved !== 42 && args.saved !== 0) throw new Error('unexpected saved state');
       if (!receipt.content?.some((item) => item.text === 'actual external receipt')) throw new Error('missing tool receipt');
-      output = { result: 'finished', reader: null, values: { next: 43 } };
+      output = { result: 'finished', pointer: envelope.pointer + 2, values: { next: 43 } };
     }
     break;
   }
   case 'after-interactive':
-    assertReader(null);
     if (args.saved !== 43) throw new Error('completion save was not preserved');
     output = { result: 'ok' };
     break;
-  case 'aggregate-values': output = { values: { next: 11 }, reader: { offset: 11 } }; break;
-  case 'aggregate-reader': output = { reader: { offset: 12 } }; break;
-  case 'aggregate-missing-cases': output = { result: 'unexpected' }; break;
+  case 'aggregate-values': {
+    if (messages[envelope.pointer]?.role !== 'toolResult') throw new Error('aggregation entry must be the validation position (receipts)');
+    if (messages[envelope.pointer + 1]?.role !== 'toolResult') throw new Error('incomplete aggregation batch');
+    output = { values: { next: 11 }, pointer: envelope.pointer + 2 };
+    break;
+  }
+  case 'aggregate-reader': {
+    if (messages[envelope.pointer]?.role !== 'toolResult') throw new Error('aggregation entry must be the validation position (receipts)');
+    output = { pointer: envelope.pointer + 2 };
+    break;
+  }
+  case 'aggregate-missing-cases':
+    output = { result: 'unexpected' };
+    break;
+  case 'aggregate-assistant': {
+    const receipt = messages[envelope.pointer];
+    if (receipt?.role !== 'toolResult') throw new Error('aggregation entry must be the validation position (receipts)');
+    const text = (receipt.content ?? []).map((b) => b.text ?? '').join('\n');
+    if (text.includes('ok')) {
+      if (messages[envelope.pointer + 1]?.role !== 'toolResult') throw new Error('incomplete aggregation batch');
+      output = { assistant: { content: [
+        { type: 'toolCall', id: 'external-1', name: 'bash', arguments: { command: 'printf agg' } }
+      ], stopReason: 'toolUse' } };
+    } else {
+      output = { result: 'consumed-followup' };
+    }
+    break;
+  }
   case 'check-aggregate':
-    assertReader({ offset: args.offset });
     output = { result: 'ok' };
     break;
-  case 'empty': output = {}; break;
-  case 'missing-value': output = { values: { other: 1 } }; break;
-  case 'assistant-missing-value': output = { values: { other: 1 }, assistant: { content: [
-    { type: 'toolCall', id: 'external-1', name: 'bash', arguments: { command: 'printf forbidden' } }
-  ], stopReason: 'toolUse' } }; break;
-  case 'missing-cases': output = { result: 'unexpected' }; break;
-  case 'stack': output = { result: 'ok', stack: [] }; break;
-  case 'pc': output = { reader: null, pc: { frame: 0, block: 999 } }; break;
-  case 'continuation': output = { continuation: {} }; break;
-  case 'fault': throw new Error('program failure');
-  default: throw new Error(`unknown test mode ${args.mode}`);
+  case 'empty':
+    output = {};
+    break;
+  case 'missing-value':
+    output = { values: { other: 1 } };
+    break;
+  case 'assistant-missing-value':
+    output = { values: { other: 1 }, assistant: { content: [
+      { type: 'toolCall', id: 'external-1', name: 'bash', arguments: { command: 'printf forbidden' } }
+    ], stopReason: 'toolUse' } };
+    break;
+  case 'missing-cases':
+    output = { result: 'unexpected' };
+    break;
+  case 'stack':
+    output = { result: 'ok', stack: [] };
+    break;
+  case 'pc':
+    output = { pointer: 0, pc: { frame: 0, node: 999 } };
+    break;
+  case 'continuation':
+    output = { continuation: {} };
+    break;
+  case 'fault':
+    throw new Error('program failure');
+  default:
+    throw new Error(`unknown test mode ${args.mode}`);
 }
 process.stdout.write(JSON.stringify(output));

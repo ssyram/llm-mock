@@ -4,11 +4,8 @@
 - exact: begin
 ```
 
-```label
-CALLER_ONLY
-```
-
-```import
+```segment
+$label: CALLER_ONLY
 path: ./cross-frame-target-child.md
 with: {}
 ```

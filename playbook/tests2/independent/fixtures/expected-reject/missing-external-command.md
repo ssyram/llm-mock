@@ -1,6 +1,6 @@
 # External block requires command
 
-```internal
+```segment
 with:
   value: one
 cases:

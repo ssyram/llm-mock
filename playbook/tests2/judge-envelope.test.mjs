@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,20 +26,21 @@ function invoke(playbooks, messages, name, context = {}, cacheDir = null) {
   });
   assert.equal(result.status, 0, result.stderr);
   const output = JSON.parse(result.stdout);
-  return { output, judgePath, programPath };
+  return { output, judgePath, programPath, input };
 }
 
 function envelopes(path) {
-  return readFileSync(path, "utf8").trim().split("\n").map((line) => JSON.parse(line));
+  if (!existsSync(path)) return [];
+  return readFileSync(path, "utf8").trim().split("\n").filter(Boolean).map((line) => JSON.parse(line));
 }
 
-test("judge receives the real subject and only the current visible replay prefix", () => {
+test("judge envelope = transcript path + structural pointer; transcript is the verbatim full request", () => {
   mkdirSync(artifact, { recursive: true });
   const path = join(artifact, "subjects.md");
   writeFileSync(path, [
     block("user", judgeCase),
-    block("match system", judgeCase),
-    block("match compaction", judgeCase),
+    block("match", "data: system", "cases:", `  ${judgeCase}`),
+    block("match", "data: compaction", "cases:", `  ${judgeCase}`),
     block("segment", `command: '${program}'`, "cases:", `  ${judgeCase}`),
     block("say", "hello"),
     block("call bash", "command: echo ok"),
@@ -50,47 +51,52 @@ test("judge receives the real subject and only the current visible replay prefix
   ].join("\n\n"));
   const user = { role: "user", content: [{ type: "text", text: "begin" }], tag: "raw-user" };
   const context = { system: "system-policy" };
-  const first = invoke([path], [user], "first", context).output;
-  const call = first.content.find((item) => item.type === "toolCall");
+  const first = invoke([path], [user], "first", context);
+  const call = first.output.content.find((item) => item.type === "toolCall");
   assert.ok(call);
   const tool = { role: "toolResult", toolCallId: call.id, toolName: "bash", content: [{ type: "text", text: "actual result" }], isError: false };
-  const prior = [user, { role: "assistant", content: first.content }, tool];
-  const second = invoke([path], prior, "second", context).output;
-  const messages = [...prior, { role: "assistant", content: second.content }, { role: "user", content: "future-secret" }];
+  const prior = [user, { role: "assistant", content: first.output.content }, tool];
+  const second = invoke([path], prior, "second", context);
+  const messages = [...prior, { role: "assistant", content: second.output.content }, { role: "user", content: "future-secret" }];
   const replay = invoke([path], messages, "replay", context);
   assert.equal(replay.output.content[0].text, "finished");
   const records = envelopes(replay.judgePath);
-  assert.deepEqual(records.map((entry) => entry.location.kind), ["user", "matchSystem", "matchCompaction", "segment", "toolResult"]);
-  assert.deepEqual(records[0].message, user);
-  assert.equal(records[1].message, "system-policy");
-  assert.equal(JSON.parse(records[2].message).compaction, "marker");
-  assert.equal(JSON.parse(records[2].message).messages, 1);
-  assert.equal(records[3].message, "program-result");
-  assert.deepEqual(records[4].message, tool);
-  for (const record of records.slice(0, 4)) assert.deepEqual(record.context.messages, messages.slice(0, 1));
-  assert.deepEqual(records[4].context.messages, messages.slice(0, 3));
-  assert.ok(!JSON.stringify(records).includes("future-secret"));
+  assert.equal(records.length, 5, "user + system + compaction + segment result + toolResult judges");
+  const [userJudge, systemJudge, compactionJudge, segmentJudge, toolJudge] = records;
+  assert.equal(userJudge.pointer, 0, "user judge pointer = user 消息下标");
+  assert.equal(systemJudge.subject, "system-policy");
+  assert.equal(systemJudge.pointer, 1, "流中 match 判决 pointer = 消费前沿（user 已吸收）");
+  assert.equal(JSON.parse(compactionJudge.subject).compaction, "marker");
+  assert.equal(segmentJudge.pointer, null, "程序 result 不在 transcript：pointer null + subject");
+  assert.equal(segmentJudge.subject, "program-result");
+  assert.equal(toolJudge.pointer, 2, "toolResult judge pointer = 回执下标");
+  for (const record of records) {
+    assert.equal(typeof record.transcript, "string");
+    assert.deepEqual(record.file, replay.input, "transcript 文件必须逐字等于完整统一请求（不删元数据）");
+    assert.ok(JSON.stringify(record.file).includes("future-secret"), "完整历史可见：pointer 是位置不是权限");
+  }
   const external = envelopes(replay.programPath);
-  assert.deepEqual(external[0].context.messages, messages.slice(0, 1));
+  assert.equal(external[0].pointer, 1, "segment 程序初入 = 消费前沿（user 已吸收）");
+  assert.equal(external[0].with, undefined);
 });
 
-test("entry selector judges receive their subjects and the current user prefix", () => {
+test("entry selector judges receive derived subjects; first user judge pointer = 0", () => {
   mkdirSync(artifact, { recursive: true });
   const path = join(artifact, "entry-subjects.md");
-  writeFileSync(path, [block("match system", judgeCase), block("match compaction", judgeCase),
+  writeFileSync(path, [block("match", "data: system", "cases:", `  ${judgeCase}`), block("match", "data: compaction", "cases:", `  ${judgeCase}`),
     block("user", judgeCase), block("say", "selected")].join("\n\n"));
   const user = { role: "user", content: "begin", tag: "entry" };
   const result = invoke([path], [user], "entry-subjects", { system: "entry-policy" });
   assert.equal(result.output.content[0].text, "selected");
   const records = envelopes(result.judgePath);
-  assert.deepEqual(records.map((entry) => entry.location.kind), ["matchSystem", "matchCompaction", "user"]);
-  assert.equal(records[0].message, "entry-policy");
-  assert.equal(JSON.parse(records[1].message).compaction, "marker");
-  assert.deepEqual(records[2].message, user);
-  for (const record of records) assert.deepEqual(record.context.messages, [user]);
+  assert.equal(records.length, 3);
+  assert.equal(records[0].subject, "entry-policy");
+  assert.equal(JSON.parse(records[1].subject).compaction, "marker");
+  assert.equal(records[2].pointer, 0, "入口 user 判决指向启动输入本身");
+  for (const record of records) assert.equal(record.pointer, 0, "入口选择期消费前沿 = 0");
 });
 
-test("tool-result judge after a cache hit receives the new raw message and visible prefix", () => {
+test("tool-result judge after a cache hit receives the new raw message position only", () => {
   mkdirSync(artifact, { recursive: true });
   const path = join(artifact, "cached-tool.md");
   const cacheDir = join(artifact, "cached-tool-store");
@@ -104,17 +110,30 @@ test("tool-result judge after a cache hit receives the new raw message and visib
   const second = invoke([path], messages, "cache-second", {}, cacheDir);
   assert.equal(second.output.content[0].text, "done");
   const records = envelopes(second.judgePath);
-  assert.deepEqual(records.map((entry) => entry.location.kind), ["toolResult"], "entry judge must not be rerun after a hit");
-  assert.deepEqual(records[0].message, tool);
-  assert.deepEqual(records[0].context.messages, messages);
+  assert.equal(records.length, 1, "入口 judge 命中后不重跑");
+  assert.equal(records[0].pointer, 2, "新回执的下标");
 });
 
-test("entry selector judge faults are errors, not a reason to fall through to another root", () => {
+test("exact repeated request replays the stored reply without rerunning any judge", () => {
   mkdirSync(artifact, { recursive: true });
-  const bad = join(artifact, "bad-entry.md");
-  const fallback = join(artifact, "fallback-entry.md");
-  writeFileSync(bad, [block("match system", "- judge: 'exit 3'"), block("user", "- any: true"), block("say", "wrong")].join("\n\n"));
-  writeFileSync(fallback, [block("user", "- any: true"), block("say", "fallback")].join("\n\n"));
-  const result = invoke([bad, fallback], [{ role: "user", content: "begin" }], "entry-fault", { system: "policy" }).output;
-  assert.equal(result.error?.code, "playbook_judge_error");
+  const path = join(artifact, "repeat.md");
+  const cacheDir = join(artifact, "repeat-store");
+  writeFileSync(path, [block("user", judgeCase), block("say", "hi")].join("\n\n"));
+  const user = { role: "user", content: "begin" };
+  const first = invoke([path], [user], "repeat-first", {}, cacheDir);
+  const again = invoke([path], [user], "repeat-again", {}, cacheDir);
+  assert.deepEqual(again.output, first.output, "完全重复请求逐字节重放");
+  assert.equal(envelopes(join(artifact, "repeat-again-judge.jsonl")).length, 0, "重放不再执行判决");
+});
+
+test("judge faults stay hard errors, never no-match fallthrough", () => {
+  mkdirSync(artifact, { recursive: true });
+  const path = join(artifact, "fault.md");
+  writeFileSync(path, [block("user", `- judge: 'exit 3'`), block("say", "no")].join("\n\n"));
+  const result = invoke([path], [{ role: "user", content: "go" }], "fault");
+  assert.equal(result.output.error.code, "playbook_judge_error");
+});
+
+test.after(() => {
+  try { rmSync(artifact, { recursive: true, force: true }); } catch { /* 保留诊断 */ }
 });

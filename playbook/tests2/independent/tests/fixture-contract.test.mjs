@@ -12,12 +12,12 @@ const listed = new Set([...contract.parseCases, ...contract.rejectCases].map((it
 const required = [
   "response-batching", "affine-per-response", "label-loop-dynamic-id", "import-frame-main",
   "import-default-param", "recursive-import", "value-reference", "external-counter", "segment-aggregator",
-  "system-import-main", "reader-isolation", "cache-hit-probe", "cache-volatile", "label-result-entry",
+  "system-import-main", "reader-isolation", "cache-hit-probe", "cache-volatile", "label-on-tool-result",
   "ordered-cases", "compaction-classifier", "pi-loop-child", "representative-pi-flow",
   "affine-two-holders", "affine-local-with-agg", "label-in-tool-list", "label-in-aggregation",
   "unknown-label", "duplicate-label", "cross-frame-target", "arithmetic-template",
   "import-unknown-with-key", "missing-command", "reader-stack-return", "missing-reference",
-  "result-entry-no-history", "dead-goto-budget", "program-fault-hard-stop", "unsupported-other-selector"
+  "result-entry-no-history", "dead-goto-budget", "program-fault-hard-stop", "unsupported-other-selector", "label-on-tool-result"
 ];
 
 function markdownFiles(directory) {
@@ -61,9 +61,13 @@ test("canonical positive fixtures use code-block labels and no arithmetic templa
     assert.doesNotMatch(source, /^\s+[A-Za-z0-9_-]+:\s+null\s*$/m, `${item.id} front matter defaults must be scalar values`);
     assert.doesNotMatch(source, /{{[^}\n]*[+*/][^}\n]*}}/, `${item.id} must not calculate in templates`);
   }
-  assert.match(readFileSync(join(root, "fixtures/expected-parse/compaction-classifier.md"), "utf8"), /```match compaction/);
+  assert.match(readFileSync(join(root, "fixtures/expected-parse/compaction-classifier.md"), "utf8"), /```match\ndata: compaction/);
   const batching = readFileSync(join(root, "fixtures/expected-parse/response-batching.md"), "utf8");
-  assert.equal((batching.match(/```call /g) ?? []).length, 3);
+  assert.equal((batching.match(/```call bash/g) ?? []).length, 3);
+  for (const item of contract.parseCases) {
+    const source = readFileSync(join(root, item.file), "utf8");
+    assert.doesNotMatch(source, /^```(label|goto|end|import|internal|response|match system|match compaction)\s*$/m, `${item.id} must use the three-unit syntax`);
+  }
   assert.equal((batching.match(/```toolResult/g) ?? []).length, 1, "two calls intentionally use default otherwise");
 });
 

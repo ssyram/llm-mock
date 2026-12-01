@@ -16,11 +16,8 @@ command: printf left
 - otherwise: true
 ```
 
-```label
-ILLEGAL_AGGREGATION_MIDDLE
-```
-
-```aggregator
+```aggregation
+$label: ILLEGAL_AGGREGATION_MIDDLE
 command: node ../programs/aggregate-results.mjs
 cases:
   - otherwise: true

@@ -12,11 +12,8 @@ batch
 command: printf left
 ```
 
-```label
-ILLEGAL_MIDDLE
-```
-
 ```call bash
+$label: ILLEGAL_MIDDLE
 command: printf right
 ```
 

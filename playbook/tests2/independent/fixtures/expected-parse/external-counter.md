@@ -8,11 +8,8 @@ vars:
 - exact: begin
 ```
 
-```label
-COUNT
-```
-
-```internal
+```segment
+$label: COUNT
 command: node ../programs/counter-program.mjs
 with:
   count: "{{ vars.count }}"
@@ -29,10 +26,7 @@ cases:
       to: COMPLETE
 ```
 
-```label
-COMPLETE
-```
-
 ```say
+$label: COMPLETE
 count={{ vars.count }}
 ```

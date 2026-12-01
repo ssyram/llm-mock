@@ -1,17 +1,11 @@
 # Duplicate target
 
-```label
-SAME
-```
-
 ```say
+$label: SAME
 first
 ```
 
-```label
-SAME
-```
-
 ```say
+$label: SAME
 second
 ```

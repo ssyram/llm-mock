@@ -12,11 +12,8 @@
     to: THIRD
 ```
 
-```label
-FIRST
-```
-
-```internal
+```segment
+$label: FIRST
 command: node ../programs/branch-observer.mjs
 with:
   file: ordered-branch.txt
@@ -27,11 +24,8 @@ cases:
       to: DONE
 ```
 
-```label
-SECOND
-```
-
-```internal
+```segment
+$label: SECOND
 command: node ../programs/branch-observer.mjs
 with:
   file: ordered-branch.txt
@@ -42,11 +36,8 @@ cases:
       to: DONE
 ```
 
-```label
-THIRD
-```
-
-```internal
+```segment
+$label: THIRD
 command: node ../programs/branch-observer.mjs
 with:
   file: ordered-branch.txt
@@ -57,10 +48,7 @@ cases:
       to: DONE
 ```
 
-```label
-DONE
-```
-
 ```say
+$label: DONE
 finished
 ```

@@ -18,11 +18,8 @@ command: printf first
     to: AFTER_FIRST
 ```
 
-```label
-AFTER_FIRST
-```
-
 ```say
+$label: AFTER_FIRST
 second response
 ```
 
@@ -36,10 +33,7 @@ command: printf second
     to: AFTER_SECOND
 ```
 
-```label
-AFTER_SECOND
-```
-
 ```say
+$label: AFTER_SECOND
 finished
 ```

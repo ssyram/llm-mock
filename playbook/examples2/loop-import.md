@@ -6,11 +6,8 @@ vars:
 - exact: 开始
 ```
 
-```label
-round
-```
-
 ```segment
+$label: round
 command: node programs/counter.mjs
 with:
   current: "{{ vars.counter }}"
@@ -24,7 +21,7 @@ cases:
   - otherwise: true
 ```
 
-```import
+```segment
 path: functions/step.md
 with:
   index: "{{ vars.counter }}"
@@ -40,7 +37,4 @@ command: echo batch-2-marker
 
 ```say
 完成：{{ vars.counter }} 轮
-```
-
-```end
 ```

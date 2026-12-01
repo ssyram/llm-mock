@@ -6,7 +6,7 @@ vars:
 ---
 # Child function
 
-```internal
+```segment
 command: node ../programs/frame-observer.mjs
 with:
   token: "{{ params.token }}"

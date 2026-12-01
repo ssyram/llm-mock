@@ -4,7 +4,7 @@
 - exact: begin
 ```
 
-```internal
+```segment
 command: node ../programs/deterministic-probe.mjs
 with:
   observationFile: cold-hot.json
@@ -12,7 +12,7 @@ cases:
   - otherwise: true
 ```
 
-```internal
+```segment
 command: node ../programs/volatile-probe.mjs
 with:
   observationFile: volatile-count.json

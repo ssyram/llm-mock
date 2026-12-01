@@ -8,7 +8,7 @@ vars:
 - exact: begin
 ```
 
-```internal
+```segment
 command: node ../programs/structured-value.mjs
 with: {}
 save:

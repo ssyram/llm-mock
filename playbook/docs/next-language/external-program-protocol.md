@@ -1,6 +1,6 @@
 # 外接数据流：全文、阅读位置和返回
 
-状态：用户批准的简化目标协议，开发中。Segment 与 Aggregation 声明格式可以相同，但语义与执行过程不同。管理单元定义见 [runtime.md](runtime.md)。
+Segment 与 Aggregation 共用外接程序协议，但语义与执行过程不同。管理单元定义见 [runtime.md](runtime.md)。
 
 ## 输入
 
@@ -60,7 +60,7 @@ match 从当前语境取得明确数据：用户输入、某个/整批工具结�
 
 默认直接原子匹配；必要时先 translation，再交同一套有序 cases。exact 比较选定值，contains 用于字符串，外接匹配 command 返回约定的 pass/fail；匹配成功后的继续/跳转由解释器执行，不由匹配命令修改栈。
 
-translation 返回待匹配数据，predicate 返回匹配与否，两者不能因为都使用 command 就混淆。实现者须把一次确定的浅字段格式交 parent 补入作者参考，不自行发明多套可选语法。compaction 信息的匹配不等于自动恢复被压缩掉的历史。
+translation 返回待匹配数据，predicate 返回匹配与否，两者不能因为都使用 command 就混淆。编译与运行的对照入口见 [验收契约](expectations.md)。compaction 信息的匹配不等于自动恢复被压缩掉的历史。
 
 ## 缓存屏障（参考项，不是主例样板）
 

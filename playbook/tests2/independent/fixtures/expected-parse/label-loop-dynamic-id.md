@@ -8,11 +8,8 @@ vars:
 - exact: begin
 ```
 
-```label
-LOOP
-```
-
 ```say
+$label: LOOP
 probe
 ```
 
@@ -20,7 +17,7 @@ probe
 command: printf loop
 ```
 
-```internal
+```segment
 command: node ../programs/counter-program.mjs
 with:
   count: "{{ vars.count }}"
@@ -37,10 +34,7 @@ cases:
       to: DONE
 ```
 
-```label
-DONE
-```
-
 ```say
+$label: DONE
 finished
 ```

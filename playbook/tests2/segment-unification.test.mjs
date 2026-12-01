@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseBlocks } from '../lang2/parse-blocks.mjs';
 import { loadUnit } from '../lang2/load-unit.mjs';
 import { callsOf, errorOf, session, textOf } from './helpers/run-mock2.mjs';
 
@@ -25,19 +24,24 @@ function fixture(name, parts) {
 }
 
 for (const kind of ['segment', 'internal']) {
-  test(`${kind}: pure result/values and reader-only return preserve independent state`, () => {
+  test(`${kind}: pure result/values and pointer-only return preserve independent state`, () => {
     const path = fixture(kind, [
       '---\nvars:\n  count: 0\n---', user,
       program(kind, 'seed', ...cases('- exact: seed')),
       program(kind, 'result', ...cases('- exact: choose', '  pass:', '    to: selected')),
-      block('say', 'wrong branch'), block('label', 'selected'),
-      program(kind, 'values', 'save:', '  count: next', ...cases('- exact: never')),
-      program(kind, 'reader', '  saved: "{{ vars.count }}"'),
+      block('say', 'wrong branch'),
+      block('segment', '$label: selected', `command: node ${JSON.stringify(external)}`, 'with:', '  mode: values', 'save:', '  count: next', 'cases:', '    - exact: never'),
+      block('say'), block('call bash', 'command: echo mid'),
+      program(kind, 'pointer'),
       program(kind, 'check', ...cases('- exact: ok')),
       block('say', 'done={{ vars.count }}')
     ]);
     const s = session({ playbook: path });
     s.pushUser('go');
+    const mid = s.call().reply;
+    assert.equal(mid.error, undefined, JSON.stringify(mid.error));
+    assert.equal(mid.stopReason, 'toolUse');
+    s.pushToolResults(mid, {});
     const reply = s.call().reply;
     assert.equal(reply.error, undefined, JSON.stringify(reply.error));
     assert.equal(textOf(reply), 'done=42');
@@ -45,7 +49,7 @@ for (const kind of ['segment', 'internal']) {
     assert.equal(reply.stopReason, 'stop');
   });
 
-  for (const cached of [false, true]) test(`${kind}: assistant + values + reader resume after a tool receipt (${cached ? 'hot' : 'cold'})`, () => {
+  for (const cached of [false, true]) test(`${kind}: assistant + values resume after a tool receipt (${cached ? 'hot' : 'cold'})`, () => {
     const path = fixture(kind, [
       '---\nvars:\n  count: 0\n---', user,
       program(kind, 'interactive', '  saved: "{{ vars.count }}"', 'save:', '  count: next', ...cases('- exact: finished')),
@@ -80,8 +84,15 @@ for (const kind of ['segment', 'internal']) {
     assert.equal(errorOf(s.call()), 'playbook_mismatch');
   });
 
+  test(`${kind}: result without cases now completes naturally (user ruling: no otherwise required)`, () => {
+    const path = fixture('missing-cases', [user, program(kind, 'missing-cases'), block('say', 'continued')]);
+    const s = session({ playbook: path });
+    s.pushUser('go');
+    assert.equal(textOf(s.call().reply), 'continued');
+  });
+
   for (const [mode, expected] of [['stack', 'playbook_program_error'], ['pc', 'playbook_program_error'],
-    ['continuation', 'playbook_program_error'], ['fault', 'playbook_program_error'], ['missing-cases', 'playbook_invalid']]) {
+    ['continuation', 'playbook_program_error'], ['fault', 'playbook_program_error']]) {
     test(`${kind}: ${mode} remains a hard error`, () => {
       const path = fixture(mode, [user, program(kind, mode), block('say', 'must not appear')]);
       const s = session({ playbook: path });
@@ -92,13 +103,12 @@ for (const kind of ['segment', 'internal']) {
 }
 
 for (const mode of ['aggregate-values', 'aggregate-reader', 'aggregate-missing-cases']) {
-  test(`aggregator: ${mode} still waits for the full batch`, () => {
-    const offset = mode === 'aggregate-values' ? 11 : 12;
+  test(`aggregation: ${mode} waits for the full batch and enters at the validation position`, () => {
     const path = fixture(mode, [
       '---\nvars:\n  count: 0\n---', user,
       block('call bash', 'command: echo one'), block('call bash', 'command: echo two'),
-      program('aggregator', mode, 'save:', '  count: next'),
-      program('segment', 'check-aggregate', `  offset: ${offset}`, ...cases('- exact: ok')),
+      program('aggregation', mode, 'save:', '  count: next'),
+      program('segment', 'check-aggregate', ...cases('- exact: ok')),
       block('say', 'done={{ vars.count }}')
     ]);
     const s = session({ playbook: path });
@@ -112,12 +122,35 @@ for (const mode of ['aggregate-values', 'aggregate-reader', 'aggregate-missing-c
     assert.equal(errorOf(s.call()), 'playbook_state');
     s.messages.push(receipt(calls[1]));
     const last = s.call();
-    if (mode === 'aggregate-missing-cases') assert.equal(errorOf(last), 'playbook_invalid');
+    if (mode === 'aggregate-missing-cases') assert.equal(textOf(last.reply), 'done=0');
     else assert.equal(textOf(last.reply), `done=${mode === 'aggregate-values' ? 11 : 0}`);
   });
 }
 
-test('legacy spelling normalizes to the same program IR, including volatile', () => {
+test('aggregation may return the next Response (continues N units), entry still validation', () => {
+  const path = fixture('aggregate-assistant', [
+    user,
+    block('call bash', 'command: echo one'), block('call bash', 'command: echo two'),
+    program('aggregation', 'aggregate-assistant'),
+    block('say', 'after-external'),
+  ]);
+  const s = session({ playbook: path });
+  s.pushUser('go');
+  const first = s.call().reply;
+  const calls = callsOf(first);
+  s.messages.push({ role: 'assistant', content: first.content });
+  for (const call of calls) s.messages.push({ role: 'toolResult', toolCallId: call.id, toolName: 'bash', content: [{ type: 'text', text: 'ok' }] });
+  const second = s.call().reply;
+  assert.equal(second.error, undefined, JSON.stringify(second.error));
+  assert.equal(second.stopReason, 'toolUse');
+  assert.deepEqual(callsOf(second).map((call) => call.id), ['external-1']);
+  s.pushToolResults(second, {});
+  const third = s.call().reply;
+  assert.equal(textOf(third), 'after-external');
+});
+
+test('legacy spelling normalizes to the same program IR, including volatile', async () => {
+  const { parseBlocks } = await import('../lang2/parse-blocks.mjs');
   const source = (kind) => program(kind, 'result', 'volatile: true', ...cases('- exact: choose'));
   const canonical = parseBlocks(source('segment'));
   assert.deepEqual(parseBlocks(source('internal')), canonical);

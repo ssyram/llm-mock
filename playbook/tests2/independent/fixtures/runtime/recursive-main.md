@@ -4,7 +4,7 @@
 - exact: begin
 ```
 
-```import
+```segment
 path: ../expected-parse/recursive-import.md
 with:
   remaining: 3

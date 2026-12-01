@@ -4,10 +4,7 @@
 - any: true
 ```
 
-```label
-SPIN
-```
-
 ```goto
+$label: SPIN
 to: SPIN
 ```

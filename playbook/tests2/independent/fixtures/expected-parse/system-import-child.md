@@ -1,26 +1,32 @@
 # Imported system matcher
 
-```match system
-- contains: child-policy
-  pass:
-    to: CHILD_MATCHED
-- otherwise: true
-  pass:
-    to: CHILD_RETURN
+```match
+data: system
+cases:
+  - contains: child-policy
+    pass:
+      to: CHILD_MATCHED
+  - otherwise: true
+    pass:
+      to: CHILD_SKIP
 ```
 
-```label
-CHILD_MATCHED
-```
-
-```internal
-command: node ../programs/segment-decision.mjs
+```segment
+$label: CHILD_MATCHED
+command: node ../programs/branch-observer.mjs
 with:
-  mode: child
+  file: child-branch.txt
+  mode: matched
 cases:
   - otherwise: true
 ```
 
-```label
-CHILD_RETURN
+```segment
+$label: CHILD_SKIP
+command: node ../programs/branch-observer.mjs
+with:
+  file: child-branch.txt
+  mode: skipped
+cases:
+  - otherwise: true
 ```

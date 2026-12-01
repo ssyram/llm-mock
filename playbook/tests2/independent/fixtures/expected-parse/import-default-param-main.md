@@ -4,7 +4,7 @@
 - exact: begin
 ```
 
-```import
+```segment
 path: ./import-frame-child.md
 with: {}
 ```

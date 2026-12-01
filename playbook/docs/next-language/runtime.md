@@ -1,6 +1,6 @@
 # 执行契约：管理单元与自然边界
 
-状态：本次简化的目标规约，尚未作为已发布实现验收。作者入口见 [language.md](language.md)。
+本契约适用于 `mock2.mjs`；作者入口见 [language.md](language.md)。
 
 ## 数据与职责
 

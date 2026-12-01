@@ -31,7 +31,11 @@ export function runExternalProgram(command, envelope, { cwd, timeoutMs = DEFAULT
 		return programError(`program command failed to start: ${result.error.message} (${snippet(command)})`);
 	}
 	if (result.status !== 0) {
-		return programError(`program command must exit 0, got status ${result.status}: ${snippet(command)}; stderr: ${snippet(result.stderr)}`);
+		// 头部 snippet 只到 120 字符，常在 Node 栈轨迹里截在真实原因之前；补末行
+		// （错误原因所在）保证诊断不丢根因，不改变既有语义。
+		const lines = String(result.stderr ?? "").split("\n").filter((line) => line.trim());
+		const tail = lines.filter((line) => line.trim().startsWith("Error:")).at(-1) ?? lines.at(-1);
+		return programError(`program command must exit 0, got status ${result.status}: ${snippet(command)}; stderr: ${snippet(result.stderr)}${tail ? `; reason: ${snippet(tail, 300)}` : ""}`);
 	}
 	return { stdout: String(result.stdout ?? "") };
 }

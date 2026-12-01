@@ -4,7 +4,7 @@
 - exact: begin
 ```
 
-```internal
+```segment
 command: node ../programs/deterministic-probe.mjs
 with:
   observationFile: cache-hit-count.json
