@@ -93,11 +93,14 @@ class LoopDriver:
     def write_collection(self, task_dir, targets):
         callers = [c for entry in targets for c in entry.get("callers", [])]
         path = task_dir / "collection.md"
+        lines = []
         if callers:
-            body = "\n".join(f"| CALLER | {c.get('path', c)} | 已证原件重建（非旧原文） 已交稿 caller 引用 |" for c in callers)
+            lines += [f"| CALLER | {c.get('path', c)} | 已证原件重建（非旧原文） 已交稿 caller 引用 |" for c in callers]
         else:
-            body = "CALLER: NONE（无已交稿 caller；入口来源见 intent ENTRY 行）"
-        path.write_text(f"# collection\n\n{body}\n", encoding="utf-8")
+            lines.append("CALLER: NONE")
+        if any(not entry.get("callers") for entry in targets):
+            lines.append("ENTRY: intent ENTRY 行（已证原件重建的入口来源，见 intent 包）")
+        path.write_text("# collection\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
 
     def engine_var(self, agent, key):
         extra = {"FSM_SESSION_ID": self.session, "FSM_AGENT_ID": agent}

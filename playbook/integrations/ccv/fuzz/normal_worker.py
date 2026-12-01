@@ -25,6 +25,13 @@ def run(view, inp):
         done.update(cdone)
         emit.update(cemit)
         checks.update(cchecks)
+    if context["kind"] == "SCC":
+        scc_rows = [(entry["scc"]["path"], "整体Mock SCC联合共享稿") for entry in entries if entry.get("scc")]
+        extra, cdone, cemit, cchecks = base._collection_step(view, [], scc_rows=scc_rows)
+        steps += extra
+        done.update(cdone)
+        emit.update(cemit)
+        checks.update(cchecks)
     joint = context["kind"] == "SCC"
     analysis_state, done_state = probe.STATES[context["kind"]]
     outputs = [(context["shared_output"], "\n".join(f"## {heading}\n整体Mock联合过程稿。\n"

@@ -14,7 +14,7 @@ from pathlib import Path
 CCV_MOCK_ROOT = Path(__file__).resolve().parents[1]
 MOCK_ROOT = CCV_MOCK_ROOT.parents[2]
 CCV_REPO = Path("/Users/ssyram/workspace/work-fv/c-code-verify/.local/MAIN-cca-to-ccv")
-CCV_HEAD = "469d9982e0ffa6e5b8dfbc7c20ba7d9aff692a01"
+CCV_HEAD = os.environ.get("CCV_REPLAY_HEAD", "469d9982e0ffa6e5b8dfbc7c20ba7d9aff692a01")
 X86_RUNTIME = Path("/Users/ssyram/workspace/work-fv/c-code-verify/.pi/"
                    "01a1e92d-d955-7243-865d-871702e1c484/rebase-x86-runtime-ready")
 SNAPSHOT_ROOT = Path("/Users/ssyram/.ccv-mock-replay-sha256")
@@ -59,7 +59,10 @@ class Lane:
         if self.out.is_dir() and env_file.is_file():
             self.env = json.loads(env_file.read_text())
         else:
-            self.out.mkdir(parents=True, exist_ok=False)
+            # 允许已存在的空目录（shell 重定向会预建）；非空目录拒绝，防覆盖旧证据。
+            self.out.mkdir(parents=True, exist_ok=True)
+            if any(self.out.iterdir()):
+                raise RuntimeError(f"lane output dir not empty: {self.out}")
             self.root = SNAPSHOT_ROOT / "lanes" / run_id
             self.fsm_bin = X86_RUNTIME / "oi/bin/mcp-server-fsm"
             self.env = private_env(self.root, self.fsm_bin, X86_RUNTIME / "prep/env.sh")

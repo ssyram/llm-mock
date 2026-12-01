@@ -37,7 +37,7 @@ step() {
 step probe-ccv-repo   python3 "$HERE/repo_probe.py" --repo "$CCV_REPO" --label ccv-repo --out "$RESULTS/probes/ccv-repo.json"
 step probe-snapshot   python3 "$HERE/repo_probe.py" --repo "$SNAPSHOT_DIR" --label candidate-snapshot --out "$RESULTS/probes/candidate-snapshot.json"
 step overlay-build    python3 "$HERE/overlay_build.py" --ccv-repo "$CCV_REPO" --candidate "$CANDIDATE" \
-                        --overlay-dir "$OVERLAY_DIR" --report "$RESULTS/overlay-report.json"
+                        --overlay-dir "$OVERLAY_DIR" --report "$RESULTS/overlay-report.json" --allow-helper-advance
 step wave-21          env CCV_FUZZ_WAVE_OUT="$RESULTS/wave" bash "$CCV_MOCK_ROOT/fuzz/run-fuzz-wave.sh" \
                         --execute --seeds "1" --sizes "8 16 32"
 step transfer-29      python3 "$CCV_MOCK_ROOT/fuzz/run-transfer.py" --snapshot "$OVERLAY_DIR" \

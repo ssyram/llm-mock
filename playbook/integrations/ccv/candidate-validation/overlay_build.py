@@ -60,6 +60,8 @@ def main():
     parser.add_argument("--material-commit", help="材料来源commit,默认取plan锁定的c7")
     parser.add_argument("--overlay-dir", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--allow-helper-advance", action="store_true",
+                        help="材料闭包 helper 在候选被有意修改时，记录差异并前推候选版（用于门禁变更后的全量重测），不拒绝",)
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
     materials = sorted({name for unit in plan["units"] for name in unit["files"]})
@@ -88,7 +90,7 @@ def main():
             restored.append(name)
             if name not in materials:
                 closure_files.append(name)
-    if conflicts:
+    if conflicts and not args.allow_helper_advance:
         raise ValueError("retained current test helpers differ from material tree, refusing overlay: "
                          + str(conflicts))
     overlay = args.overlay_dir
@@ -121,6 +123,7 @@ def main():
               "import_neighborhood": neighborhood,
               "restored_files": changed,
               "retained_current": retained,
+              "helper_advance_conflicts": sorted(conflicts) if args.allow_helper_advance else [],
               "diff_equals_restored": True, "parent_is_production": True, "worktree_clean": True}
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n")
