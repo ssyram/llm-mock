@@ -1,0 +1,66 @@
+name: Sum42
+description: Compute a verified sum through hard-check and soft-review gates
+initial_state: Compute
+exit_state: Done
+states:
+  Compute:
+    description: Prepare the arithmetic artifact and commit the amount
+    liveness_properties:
+    - arithmetic artifact prepared
+    invariants: []
+    instructions: Use shell arithmetic to compute base+7, write arithmetic.txt in the work directory, and set the pending var
+    transitions:
+    - target: Review
+      guard:
+        hard:
+        - run: test "$(mcp-server-fsm var get committed amount)" = "42"
+          context: null
+      finish:
+        run: mcp-server-fsm var ensure-const finished yes
+        timeout_seconds: 30
+    tool_permissions: null
+    allow_enter_fsm: true
+    allow_dispatch_subagent: true
+    allow_user_interaction: false
+    watch: null
+  Review:
+    description: One soft reviewer verifies the arithmetic before finalizing
+    liveness_properties:
+    - review feedback consumed
+    invariants: []
+    instructions: Submit the self-check and try the transition to Done so the reviewer runs, then await the verdict
+    transitions:
+    - target: Done
+      guard:
+        soft:
+        - type: llm_review
+          reviewer_model: null
+          strategy: single
+          n_reviewers: null
+          pass_threshold: null
+          require_human_confirm: false
+          review_artifacts:
+          - arithmetic.txt
+          criteria: The artifact arithmetic.txt must contain the value 42 and nothing else; approve only exact arithmetic
+          timeout_seconds: 90
+          reviewer_tools: null
+      finish: null
+    tool_permissions: null
+    allow_enter_fsm: true
+    allow_dispatch_subagent: true
+    allow_user_interaction: false
+    watch: null
+  Done:
+    description: Terminal state after both gates accepted
+    liveness_properties: []
+    invariants: []
+    instructions: Deliver the result and exit the FSM
+    transitions: []
+    tool_permissions: null
+    allow_enter_fsm: true
+    allow_dispatch_subagent: true
+    allow_user_interaction: false
+    watch: null
+invariants: []
+watch: null
+soft_mode: sequential

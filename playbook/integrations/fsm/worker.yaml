@@ -1,0 +1,39 @@
+name: SumWorker
+description: A dispatched worker workflow that computes and reports a product
+initial_state: Work
+exit_state: Done
+states:
+  Work:
+    description: Compute the assigned product and prepare to report it
+    liveness_properties:
+    - product artifact prepared
+    invariants: []
+    instructions: Compute the assigned product with shell arithmetic, write product.txt, and set the pending var
+    transitions:
+    - target: Done
+      guard:
+        hard:
+        - run: test "$(mcp-server-fsm var get committed product)" = "42"
+          context: null
+      finish:
+        run: mcp-server-fsm var ensure-const worker_done yes
+        timeout_seconds: 30
+    tool_permissions: null
+    allow_enter_fsm: true
+    allow_dispatch_subagent: true
+    allow_user_interaction: false
+    watch: null
+  Done:
+    description: Terminal state of the worker
+    liveness_properties: []
+    invariants: []
+    instructions: Report the result to the parent and exit the FSM
+    transitions: []
+    tool_permissions: null
+    allow_enter_fsm: true
+    allow_dispatch_subagent: true
+    allow_user_interaction: false
+    watch: null
+invariants: []
+watch: null
+soft_mode: sequential
